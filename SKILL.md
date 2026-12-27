@@ -13,13 +13,20 @@ Use Node.js 22 or newer and FFmpeg with ffprobe and libx264. Run from this folde
 
 ```sh
 npm install
+npm run render -- court court.mp4
 npm run render -- dice dice.mp4
 npm run render -- dog dog.mp4
 npm run render -- mountain mountain.mp4
 npm run render -- dog narrated.mp4 my-voice.wav
 ```
 
-Each example runs for 300 frames at 30 fps, 1920×1080. The first three commands render silent video. The optional track is padded or trimmed to ten seconds with short edge fades. Cut the narration at a natural pause first. If a line needs more time, change the shot length and encoder duration together or split at a pause. Preserve voice speed and pitch. The bundled timing is specific to the demos.
+Each example runs for 300 frames at 30 fps, 1920×1080. The first four render commands render silent video. The optional track is padded or trimmed to ten seconds with short edge fades. Cut the narration at a natural pause first. If a line needs more time, change the shot length and encoder duration together or split at a pause. Preserve voice speed and pitch. The bundled timing is specific to the demos.
+
+## Use the v1.1 court rig for character scenes
+
+Start with scripts/court.cjs. Use whole-frame cues and draw only purposeful movement. Keep the set fixed through holds. Pin each shoe in world coordinates through its support interval, moving the other foot in an arc. Anchor props to the wrist, draw the object, then overlap fingers on its front edge. Give a landing a contact surface and one shadow. Define hair with a readable contour and a few directional highlights. Show fabric construction at collars, pleats, borders and fasteners. Keep these marks attached to the parent pose.
+
+The court example uses a falling die on frames 0–35, a dimly lit council on 36–152 and a daylight arrival on 153–299. The camera pushes in over 230–259. Compare the two change traces in [the 300-frame ledger](references/court-timing.csv). The reference interval runs from 322.8 seconds inclusive to 332.8 exclusive. A matching cut frame indicates timing only. Percentage changes vary with artwork and resolution. Inspect hand and foot contacts separately at full size.
 
 ## Direct the scene
 
