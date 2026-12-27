@@ -47,7 +47,7 @@ function hall(night){
 }
 function lotus(x,y){at(x,y,0,1,()=>{pair(j=>mirror(j,()=>{p('M0 34Q-54 37 -64 -12Q-12 -11 0 34Z','#ffaba0');p('M0 34Q-45 18 -36 -37Q4 -11 0 34Z','#fa686a')}));p('M0 34Q-38 5 0 -49Q38 5 0 34Z',W)})}
 function lamp(){e(0,176,35,6,G);b(-5,-6,10,180,Y);o(0,44,11,Y);p('M-45 0H45Q0 54 -45 0Z',Y);for(let x of [-29,0,29])at(x,-1,0,1,()=>p('M0 0Q-14 -8 0 -30Q14 -6 0 0Z','#ffed88'))}
-function face(x,y,z,a,role,mood,gaze,blink,speak){
+function face(x,y,z,a,role,mood,gaze,blink,speak,expression={}){
  const lady=role==='queen',lord=role==='king',soldier=role==='guard',f=lady?'#ffdbb7':soldier?'#c88254':F
  at(x,y,a,z,()=>{
  if(lady){o(-57,-34,31,H);for(let i=0;i<8;i++)o(-76+3*i,-25-5*i,5,W,K,1.3)}
@@ -73,18 +73,41 @@ function face(x,y,z,a,role,mood,gaze,blink,speak){
  p('M-72 -27Q-94 -70 -43 -85Q0 -111 59 -76Q92 -64 70 -28Q0 -57 -72 -27Z',soldier?T:R)
  s('M-68 -39Q-11 -42 54 -78',Y,6);s('M-55 -78Q-15 -50 64 -38',Y,4);s('M-63 -62Q-42 -72 -9 -66M-54 -83Q-19 -68 11 -63M13 -77Q31 -77 42 -82M20 -49Q48 -57 66 -69',soldier?'#084c55':'#6d1933',2.6);gem(2,-55,13)
  }
- pair(j=>at(j*27,6,0,1,()=>{
- let sad=mood==='sad',angry=mood==='stern'
- at(0,-16,j*(sad?.34:angry?-.32:0),1,()=>s('M-10 1Q-1 -4 10 1',K,3.6))
- if(blink||mood==='relief')s('M-9 0Q0 8 9 0',K,3)
- else{e(gaze*4,1,5.1,8,K,null);o(gaze*4-1.6,-2,1.45,'white',null);if(lady)s('M-6 -5Q0 -8 7 -5',K,2)}
- if(lady)e(j*10,14,9,3,'#ed8f72',null)
+ // Lead a change of attitude with the eyes, then the brows and jaw.
+ const {down=0,wide=0,stress=0,soft=0,turn=0,drop=0}=expression
+ const hurt=mood==='sad',angry=mood==='stern'
+ at(turn,0,0,1,()=>{
+ pair(j=>at(j*25,6,0,1,()=>{
+ const angle=j*(hurt?.38*(1-soft):angry?-.36:stress*.28)
+ at(0,-15-6*wide-3*stress+j*stress*2,angle,1,()=>s('M-11 1Q-1 -4 10 1',K,3.5))
+ const lid=1-Number(blink)
+ if(lid<.18)s('M-9 0Q0 7 9 0',K,3)
+ else at(gaze*5,down*5,0,1,()=>{
+ const radius=(7+3.5*wide-1.4*soft)*lid
+ e(0,0,5.1,radius,K,null)
+ if(lid>.6)o(-1.6,-radius*.43,1.6,'white',null)
+ if(lady)at(0,-radius+1,0,1,()=>s('M-6 0Q0 -3 7 0',K,2))
+ })
+ if(lady||soft>.4)e(j*10,13,9,3,'#ed957d',null)
  }))
  if(!lord&&!lady)p('M0 21Q-13 13 -33 27Q-18 32 0 26Q17 32 33 27Q13 13 0 21Z',H)
- if(speak)e(0,34,8,speak,'#94373e')
- else s(mood==='sad'||mood==='stern'?'M-10 37Q0 27 10 37':'M-13 30Q0 44 13 30',K,3)
- if(lord&&mood==='sad')p('M47 -17Q30 7 47 8Q61 6 47 -17Z','#97e8fa',K,1.5)
+ if(speak>1){
+ at(0,35,0,1,()=>{g.scale(.72+stress*.46,speak/9)
+ p('M-14 4Q-11 -12 0 -10Q14 -9 14 4Q5 10 -14 4Z','#74313a')
+ if(stress>.4)p('M-10 -3Q-2 -13 10 -4L9 -1L-10 -1Z',W,null)
+ else e(0,3,6,2,'#e57a71',null)
  })
+ }else if(hurt&&stress>.62)p('M-14 38Q-12 26 -5 30Q1 24 6 30Q15 29 14 38Q6 35 1 38Q-4 35 -14 38Z',W)
+ else{
+ let bend=hurt?(-15+31*soft):angry?-8:(12-18*stress)
+ g.beginPath();g.moveTo(-11,34-bend*.24);g.quadraticCurveTo(0,34+bend*.76,11,34-bend*.24);g.strokeStyle=K;g.lineWidth=3;g.stroke()
+ }
+ })
+ if(drop>0)at(49,-18+30*drop,0,Math.min(1,drop*4),()=>{p('M0 -14Q-15 9 0 10Q14 9 0 -14Z','#90dcf9',K,1.5);o(-3,4,2,W,null)})
+ })
+}
+function blinkAt(n,...centers){
+ return Math.max(...centers.map(k=>1-go(Math.abs(n-k),.45,2.65)))
 }
 function arm(x,y,ex,ey,hx,hy,color,open=false){
  const angle=Math.atan2(hy-ey,hx-ex)
@@ -103,27 +126,37 @@ function robe(c,sash){
  for(let i of [-27,-17,17,27])o(i,-125,2.7,T,null)
 }
 function seated(x,y,n){
- const lift=go(n,209,231),release=go(n,266,290)
- at(x,y,0,1.09,()=>{
+ const dark=n<153,look=go(n,166,176),lift=go(n,181,208),breath=go(n,241,259),ease=go(n,261,286)
+ const recoil=go(n,47,55)-go(n,59,80),bow=go(n,104,132),nod=go(n,271,279)-go(n,279,294)
+ const weight=dark?recoil*.1-.12*bow:.12*lift+.05*breath
+ at(x,y,0,1.035,()=>{
  e(0,1,94,8,'#3b21374f',null)
  b(-47,-229,121,201,Y,45);b(-39,-217,105,173,R,43);gem(14,-225,10)
  for(let i of [-48,55])b(i,-63,17,65,G,4)
  b(-59,-79,137,36,Y,10);b(-67,-123,24,84,Y,12)
  for(let j of [-1,1]){
- let x=j*18-32
- b(x-12,-84,25,77,W,6);e(x-6,-8,20,8,'#6b3430')
+ const u=j*13-36
+ at(u,-80,0,1,()=>{
+ p('M-12 0Q-17 33 -12 71L7 71L12 0Z',W)
+ s('M-11 57L8 57',G,4)
+ e(-6,72,16,8,'#6b3430')
+ })
  }
- at(-4,-2,-.11+.09*lift,1,()=>{
- p('M-24 -190H29L43 -75L-59 -75Q-76 -103 -30 -111Z',T)
+ // Pelvis stays on the cushion even at the deepest slump.
+ b(-58,-88,87,14,T,6)
+ at(-2,-79,-.17+weight,1,()=>at(0,79,0,1,()=>{
+ p('M-24 -190H29L39 -75L-59 -75Q-76 -103 -30 -111Z',T)
  s('M-18 -176Q-4 -100 21 -174',Y,4);gem(0,-141,7)
  p('M-30 -175L38 -98L40 -75L24 -75L-32 -149Z','#f4903d')
  s('M-27 -159L28 -80M-33 -88Q-12 -99 14 -88M-28 -83L-9 -82','#f6d492',2.6)
  s('M-25 -167Q-26 -117 6 -120Q22 -121 24 -150',W,2.4)
- for(let i=0;i<4;i++)o(-17+i*10,-146+i*13,2.6,Y,null)
- arm(-26,-156,-42,-112,-53,-86,T)
- arm(26,-155,17,-100,-18-8*release,-86-46*release,T)
- face(-11+10*lift,-219-12*lift,1.01,-.16+.17*lift,'king',release>.72?'relief':'sad',-1,[68,69,70,172,173,174,214,215,216].includes(n),0)
- })
+ arm(-26,-156,-42,-112,-45-18*weight,-88-7*weight,T)
+ arm(26,-155,26+9*ease,-111-5*ease,-14+12*ease,-87-58*ease-11*sin(pi*ease),T,true)
+ let gaze=dark?1-2*go(n,41,46)+2*go(n,71,75)-go(n,107,116):-look
+ const surprise=dark?recoil:.49*(look-lift)+breath-ease
+ face(-10+9*lift,-217-11*lift+10*bow+7*nod-4*recoil,.94,-.09+.13*lift+.12*recoil-.14*nod,'king','sad',gaze,blinkAt(n,67,123,169,225,276),6*surprise,
+ {turn:4*gaze,down:dark?.8*bow-.6*recoil:1-1.42*look+.6*ease+.53*(go(n,242,252)-go(n,267,280)),wide:surprise,soft:ease,stress:dark?go(n,54,64)-go(n,115,125):0,drop:dark?go(n,49,108)*(1-go(n,125,142)):0})
+ }))
  b(53,-123,29,87,Y,13);gem(67,-108,8)
  })
 }
@@ -132,40 +165,52 @@ function rival(x,j,n){
  const c=j===1?'#803056':'#286678'
  e(0,1,68,7,'#31132e48',null)
  for(let i of [-1,1]){b(i*19-10,-92,21,87,W,6);e(i*19+4,-7,18,8,H)}
- at(0,-3,.12,1,()=>{
+ const point=go(n,39,54)-.7*go(n,72,94)
+ const offer=go(n,63,84)-.32*go(n,105,127),lead=j===1?point:offer
+ at(0,-74,.055+.13*lead,1,()=>at(0,71,0,1,()=>{
  robe(c,'#ee874d')
  arm(-26,-183,-44,-136,-45,-99,c)
- arm(25,-180,66,-144,122,-165,c,true)
- if(j<0)at(123,-188,.19,1,()=>{
+ const hx=91+18*lead,hy=-137-40*lead
+ arm(25,-180,53,-128-9*lead,hx,hy,c,true)
+ if(j>0)at(hx,hy,-.26*lead,1,()=>{b(0,-8,27,7,F,4);e(5,3,8,7,F)})
+ if(j<0)at(hx,hy-22,.29-.52*offer,1,()=>{
  die(23)
  p('M-13 22Q-15 10 -23 12Q-32 16 -19 29Q-7 39 8 33L14 24Z',F)
  for(let i=0;i<3;i++)e(3+i*6,24-i,3.8,6,F,K,1.5)
  })
- face(0,-250,1,.04,j>0?'uncle':'guard','stern',j, n>=75&&n<78,j===1&&n<88?[0,5,9,4,0,7,0][Math.floor((n-36)/4)%7]:0)
- })
+ const talk=j>0?go(n,40,44)-go(n,75,80):0
+ face(0,-252,.93,.04+.06*lead,j>0?'uncle':'guard','stern',1,blinkAt(n,j>0?98:60),talk*(5+4*cos(n*.55)),{stress:lead,turn:4,down:.6})
+ }))
  }))
 }
 function queen(n){
- // Two feet follow independent plant intervals. Move the hips between supports.
+ // Even stride speed between eased starts and stops. A stance foot has
+ // a constant ground coordinate while the other leg passes through.
  const t=n-153
- const step=(a,b)=>go(t,a,b)
- const left=249+101*step(2,17)+120*step(30,45)+92*step(58,73)
- const right=279+131*step(16,31)+116*step(44,59)+67*step(72,82)
- const lift=(a,b)=>17*sin(pi*step(a,b))
- const x=(left+right)/2,y=533+88*go(t,0,74)
- const size=.91+.19*go(t,0,74)
- const raise=go(t,108,126),settle=go(t,127,143)
+ const stride=(a,b)=>go(t,a,b)
+ const left=249+81*stride(2,16)+96*stride(30,44)+72*stride(58,72)
+ const right=279+99*stride(16,30)+96*stride(44,58)+55*stride(72,83)
+ const arc=(a,b)=>sin(pi*stride(a,b))
+ const L=arc(2,16)+arc(30,44)+arc(58,72),Rstep=arc(16,30)+arc(44,58)+arc(72,83)
+ const phase=(t-2)*pi/14,amount=stride(0,9)*(1-stride(65,82))
+ const swing=cos(phase)*amount
+ const x=t<9?264+t*t*.18:t<72?278.58+(t-9)*3.44:495.3+18.2*(1-(1-Math.min(1,(t-72)/11))**2)
+ const y=533+88*go(x,279,498),size=.92+.13*go(t,0,74)
+ const raise=stride(94,115),settle=stride(119,141),lean=stride(87,97)-stride(102,119)
  at(x,y,0,size,()=>{
- e(0,0,66,7,'#49254055',null)
- for(let [foot,h] of [[left,lift(2,17)+lift(30,45)+lift(58,73)],[right,lift(16,31)+lift(44,59)+lift(72,82)]]){
- const footY=533+88*go(foot,279,562)
- const u=(foot-x)/size
- h+=(y-footY)/size
- l(u*.35,-78,u,-10-h,K,20);l(u*.35,-78,u,-10-h,F,16);e(u+4,-6-h,15,6,F)
+ e(0,0,60,6,'#49254044',null)
+ for(let [foot,h] of [[left,L],[right,Rstep]]){
+ const u=(foot-x)/size,v=(533+88*go(foot,279,498)-y)/size
+ const ankle=v-9-19*h,knee=u*.61+13*h
+ e(u,v,15,3,'#31142f33',null)
+ for(let [col,w] of [[K,19],[F,15]]){l(u*.25,-87,knee,-46,col,w);l(knee,-46,u,ankle,col,w)}
+ at(u,ankle,h*.25,1,()=>{e(3,2,15,7,F);l(-8,-6,7,-6,Y,3)})
  }
- at(0,-.29*lift(2,17)-.29*lift(16,31)-.29*lift(30,45)-.29*lift(44,59)-.29*lift(58,73),0,1,()=>{
+ at(0,-104-4*(L+Rstep)+3*lean,.028*swing+.045*amount+.073*lean,1,()=>at(0,104,0,1,()=>{
+ at(-45,-196,.09*amount+.067*amount*cos(phase-.69),1,()=>at(45,196,0,1,()=>{
  p('M-56 -263Q-78 -233 -70 -89L-100 -40Q-71 -11 -19 -42L18 -169Z',R)
  s('M-61 -164Q-54 -73 -89 -41',Y,5)
+ }))
  p('M-30 -149L-59 -30Q0 -11 59 -30L33 -149Z',R)
  s('M-53 -39Q0 -25 53 -39',Y,6)
  for(let i=-2;i<=2;i++)l(i*9,-98,i*16,-44,'#742239',2)
@@ -175,10 +220,22 @@ function queen(n){
  s('M-31 -180L33 -94',Y,3)
  for(let i=0;i<6;i++)o(-19+i*8,-181+i*11,2.5,W,null)
  s('M-20 -189Q-21 -150 3 -148Q22 -151 22 -187',W,2.8)
- arm(-25,-183,-49,-136,-19,-112,T)
- arm(26,-179,54+14*raise,-128-15*raise,47+65*raise,-92-100*raise+16*settle,T,true)
- face(0,-251,1,.075*settle,'queen','calm',1,t>=77&&t<81,t>=109&&t<131?[3,7,4,0,5,8,3,0][Math.floor((t-109)/3)]:0)
+ const follow=amount*cos(phase-.42)
+ arm(-25,-183,-45-11*swing,-134,-34-29*follow+21*settle,-93-23*settle,T)
+ const hx=49+30*follow+65*raise-8*lean,hy=-88-12*amount-85*raise+12*settle-11*sin(pi*raise)
+ arm(26,-179,50+10*swing+15*raise,-128-9*raise,hx,hy,T,true)
+ // Hand-painted royal seal. Roll, paper edges and thumb share one pivot.
+ at(hx,hy,-.22+.24*follow+.63*stride(98,118)-.09*settle,1,()=>{
+ b(-10,-48,21,76,W,5);b(-12,-49,25,9,'#efbb6d',4)
+ b(-11,19,23,7,'#efbb6d',3)
+ b(-11,-24,23,8,R,2);gem(1,-19,8)
+ for(let k=0;k<3;k++)b(-14,k*5-5,17,6,F,3,K,1.3)
+ e(8,-5,5,8,F)
  })
+ const warm=stride(76,97),nod=stride(112,119)-stride(119,130)
+ face(0,-253,.935,-.045*amount+.055*settle+.1*nod-.02*swing,'queen','calm',1,blinkAt(t,36,81,118),0,
+ {turn:5,down:.44+.26*nod,stress:.85*(1-warm),soft:warm})
+ }))
  })
 }
 function die(r){
@@ -202,9 +259,9 @@ module.exports=function court(t){
  if(n<36){
  hall(false)
  // A single impact, followed by held exposure.
- for(let j of [-1,1])at(640+j*205,628,0,1.24,()=>{
+ for(let j of [-1,1])at(640+j*191,628,0,1.069,()=>{
  pair(i=>{b(i*17-11,-87,22,84,W,5);e(i*17,-6,18,7,H)})
- robe(T,R);arm(-26,-177,-43,-126,8,-132,T);arm(26,-177,39,-143,-21,-125,T);face(0,-250,1,0,'guard','stern',-j,false,0)
+ robe(T,R);arm(-26,-177,-43,-126,8,-132,T);arm(26,-177,39,-143,-21,-125,T);face(0,-250,.94,j*.07*(go(n,9,14)-go(n,16,24)),'guard','stern',-j,blinkAt(n,j>0?14:16),0,{down:go(n,2,12)*1.6-.6,turn:-3*j})
  })
  b(504,498,272,75,'#ae543d',6)
  for(let x of [525,730]){b(x,570,25,63,'#934229',5);b(x-4,610,33,13,Y,2)}
@@ -214,12 +271,12 @@ module.exports=function court(t){
  for(let i=-3;i<=3;i++)gem(640+i*37,560,8)
  let q=Math.min(n/12,1)
  e(640,507,72,10,'#13293970',null)
- at(640,109+322*q*q,.35*(q-1),1,()=>die(64))
+ at(640,109+322*q*q-12*(go(n,12,15)-go(n,15,19)),.35*(q-1),1,()=>die(64))
  if(n>=12&&n<20)pair(j=>mirrorAt(j,n))
  }else if(n<153){
- hall(true);seated(641,606,n);rival(398,1,n);rival(869,-1,n);thought(n)
+ hall(true);seated(641,606,n);rival(381,1,n);rival(886,-1,n);thought(n)
  }else{
- const z=1+.302*go(n,230,259)
+ const z=1+.294*go(n,230,259)
  at(640-640*z,441-441*z,0,z,()=>{
  hall(false);seated(812,621,n);queen(n)
  })
@@ -227,7 +284,7 @@ module.exports=function court(t){
  at(36,23-100*(1-go(n,194,204)),0,1,()=>{
  b(2,5,253,71,'#412c394c',10,null);b(0,0,253,71,W,10)
  at(40,36,0,.42,()=>lotus(0,0))
- g.fillStyle=T;g.font='bold 12px sans-serif';g.fillText('QUEEN OF INDRAPRASTHA',77,24)
+ g.fillStyle=T;g.font='bold 12px sans-serif';g.fillText('QUEEN OF INDRAPRASTHA',77,24,164)
  g.fillStyle=K;g.font='bold 27px sans-serif';g.fillText('Draupadi',77,54)
  })
  }

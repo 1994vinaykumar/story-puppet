@@ -6,7 +6,7 @@ A small 2D animation toolkit for narrated stories. Generate four original silent
 
 ![Court poses](references/court.jpg)
 
-The v1.1 court scene is the preferred example for character work. See [release notes](CHANGELOG.md).
+The v1.2 court scene is the preferred example for character work. See [release notes](CHANGELOG.md).
 
 ## Quick start
 

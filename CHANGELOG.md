@@ -1,5 +1,9 @@
 # Release history
 
+## v1.2.0 — Character acting
+
+Updated the court scene with changing eyelines, facial poses, seated weight shifts, a continuous walking path and delayed movement of the veil and scroll. Preserves the ten-second duration and both cut frames.
+
 ## v1.1.0 — A Second Chance
 
 Added one ten-second court scene with integer frame cues, held poses, independent foot placement, a single camera push, an ornamented costume set, hair highlights and overlapping fingers on the die. Added a 300-frame timing comparison and a new preview. The original three render commands are unchanged. Narration remains external.
