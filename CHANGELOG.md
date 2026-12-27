@@ -1,5 +1,9 @@
 # Release history
 
+## v1.3.0 — The Missing Star
+
+Adds an original museum investigation, suited characters, an entrance with planted footsteps, a screen-space name card, a scanner gesture and synthesized effects. Includes an updated motion ledger.
+
 ## v1.2.1 — Continuous sleeves
 
 Rebuilt the court characters’ arms with single curved outlines, tangent cuffs and keyed grip paths. Adjusted the walking silhouette so the supporting foot stays visible. Earlier demo scenes retain their original rigs.

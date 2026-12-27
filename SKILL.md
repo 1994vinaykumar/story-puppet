@@ -22,6 +22,12 @@ npm run render -- dog narrated.mp4 my-voice.wav
 
 Each example runs for 300 frames at 30 fps, 1920×1080. The first four render commands render silent video. The optional track is padded or trimmed to ten seconds with short edge fades. Cut the narration at a natural pause first. If a line needs more time, change the shot length and encoder duration together or split at a pause. Preserve voice speed and pitch. The bundled timing is specific to the demos.
 
+## Stage a character entrance with v1.3
+
+Use scripts/signal.cjs for a ten-second three-shot sample. Run `python3 scripts/foley.py signal.wav` and `npm run render -- signal signal.mp4 signal.wav` for the version with effects. The character name and role live in badge(). Keep the label in screen coordinates while moving the room beneath it. Set each planted shoe in world coordinates, then solve its position relative to the moving hips. Rotate the torso around the hips for the stop. Use a continuous cubic sleeve with the cuff aligned to its final tangent. Attach the prop and fingers to the same hand point. Review frames 254–266 individually to catch wrist flips and prop collisions.
+
+The lock lands at frame 12. Cut to questioning at 36 and to the investigator at 153. Begin the card at 195 and the push at 230. The [motion ledger](references/signal-timing.csv) covers all 300 frames. This measures pixel changes, not visual identity.
+
 ## Use the v1.2.1 court rig for character scenes
 
 Start with scripts/court.cjs. Use whole-frame cues and draw only purposeful movement. Keep the set fixed through holds. Pin each shoe in world coordinates through its support interval, moving the other foot in an arc. Anchor props to the wrist, draw the object, then overlap fingers on its front edge. Give a landing a contact surface and one shadow. Define hair with a readable contour and a few directional highlights. Show fabric construction at collars, pleats, borders and fasteners. Keep these marks attached to the parent pose.
