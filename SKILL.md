@@ -22,9 +22,11 @@ npm run render -- dog narrated.mp4 my-voice.wav
 
 Each example runs for 300 frames at 30 fps, 1920×1080. The first four render commands render silent video. The optional track is padded or trimmed to ten seconds with short edge fades. Cut the narration at a natural pause first. If a line needs more time, change the shot length and encoder duration together or split at a pause. Preserve voice speed and pitch. The bundled timing is specific to the demos.
 
-## Use the v1.2 court rig for character scenes
+## Use the v1.2.1 court rig for character scenes
 
 Start with scripts/court.cjs. Use whole-frame cues and draw only purposeful movement. Keep the set fixed through holds. Pin each shoe in world coordinates through its support interval, moving the other foot in an arc. Anchor props to the wrist, draw the object, then overlap fingers on its front edge. Give a landing a contact surface and one shadow. Define hair with a readable contour and a few directional highlights. Show fabric construction at collars, pleats, borders and fasteners. Keep these marks attached to the parent pose.
+
+Draw each arm as a continuous curve from shoulder to grip using scripts/sleeve.cjs. For a lift, key the inward draw, upward sweep, outward reach and settle. Keep the cuff tangent to the curve. Draw fingers over the prop in grip coordinates. Inspect every in-between at the tightest bend for loops, abrupt corners and slipping fingers. Check the support foot against the hem during each stride.
 
 Lead a reaction with an eye shift before lifting the head. Pivot the spine at the seated pelvis. During a walk, advance the hips continuously between eased stops and alternate planted shoes. Delay wrists, jewellery or cloth behind the leading movement. Let fingers overlap carried props and check contact through the full gesture. The sealed decree is a visual metaphor for the reprieve.
 

@@ -1,5 +1,9 @@
 # Release history
 
+## v1.2.1 — Continuous sleeves
+
+Rebuilt the court characters’ arms with single curved outlines, tangent cuffs and keyed grip paths. Adjusted the walking silhouette so the supporting foot stays visible. Earlier demo scenes retain their original rigs.
+
 ## v1.2.0 — Character acting
 
 Updated the court scene with changing eyelines, facial poses, seated weight shifts, a continuous walking path and delayed movement of the veil and scroll. Preserves the ten-second duration and both cut frames.

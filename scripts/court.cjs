@@ -109,12 +109,7 @@ function face(x,y,z,a,role,mood,gaze,blink,speak,expression={}){
 function blinkAt(n,...centers){
  return Math.max(...centers.map(k=>1-go(Math.abs(n-k),.45,2.65)))
 }
-function arm(x,y,ex,ey,hx,hy,color,open=false){
- const angle=Math.atan2(hy-ey,hx-ex)
- for(let [col,w] of [[K,20],[F,16]]){l(x,y,ex,ey,col,w);l(ex,ey,hx,hy,col,w)}
- for(let [col,w] of [[K,26],[color,22]])l(x,y,.24*x+.76*ex,.24*y+.76*ey,col,w)
- at(hx,hy,angle,1,()=>{b(-20,-10,7,20,Y,2);e(1,0,open?14:10,9,F);if(open){e(0,-7,7,4,F);l(6,-3,12,-3,U,1.1)}})
-}
+const {arm,sleeve,pose}=require('./sleeve.cjs')
 function robe(c,sash){
  p('M-29 -200Q0 -214 29 -200L46 -72Q0 -60 -46 -72Z',c)
  p('M-28 -199L41 -104L42 -79L28 -74L-33 -171Z',sash)
@@ -151,7 +146,8 @@ function seated(x,y,n){
  s('M-27 -159L28 -80M-33 -88Q-12 -99 14 -88M-28 -83L-9 -82','#f6d492',2.6)
  s('M-25 -167Q-26 -117 6 -120Q22 -121 24 -150',W,2.4)
  arm(-26,-156,-42,-112,-45-18*weight,-88-7*weight,T)
- arm(26,-155,26+9*ease,-111-5*ease,-14+12*ease,-87-58*ease-11*sin(pi*ease),T,true)
+ const rise=dark?0:go(n,262,282)
+ sleeve(26,-155,34+20*rise,-112,28-2*rise,-87-6*rise,-14+14*rise,-87-49*rise,T,'palm')
  let gaze=dark?1-2*go(n,41,46)+2*go(n,71,75)-go(n,107,116):-look
  const surprise=dark?recoil:.49*(look-lift)+breath-ease
  face(-10+9*lift,-217-11*lift+10*bow+7*nod-4*recoil,.94,-.09+.13*lift+.12*recoil-.14*nod,'king','sad',gaze,blinkAt(n,67,123,169,225,276),6*surprise,
@@ -171,8 +167,8 @@ function rival(x,j,n){
  robe(c,'#ee874d')
  arm(-26,-183,-44,-136,-45,-99,c)
  const hx=91+18*lead,hy=-137-40*lead
- arm(25,-180,53,-128-9*lead,hx,hy,c,true)
- if(j>0)at(hx,hy,-.26*lead,1,()=>{b(0,-8,27,7,F,4);e(5,3,8,7,F)})
+ sleeve(25,-180,44,-145-9*lead,52,-126-14*lead,hx,hy,c,j>0?'point':'hold')
+
  if(j<0)at(hx,hy-22,.29-.52*offer,1,()=>{
  die(23)
  p('M-13 22Q-15 10 -23 12Q-32 16 -19 29Q-7 39 8 33L14 24Z',F)
@@ -195,10 +191,10 @@ function queen(n){
  const phase=(t-2)*pi/14,amount=stride(0,9)*(1-stride(65,82))
  const swing=cos(phase)*amount
  const x=t<9?264+t*t*.18:t<72?278.58+(t-9)*3.44:495.3+18.2*(1-(1-Math.min(1,(t-72)/11))**2)
- const y=533+88*go(x,279,498),size=.92+.13*go(t,0,74)
- const raise=stride(94,115),settle=stride(119,141),lean=stride(87,97)-stride(102,119)
+ const y=533+88*go(x,279,498)-10*amount,size=.92+.13*go(t,0,74)
+ const settle=stride(119,141),lean=stride(93,102)-stride(104,116)
  at(x,y,0,size,()=>{
- e(0,0,60,6,'#49254044',null)
+ e(0,10*amount,60,6,'#49254044',null)
  for(let [foot,h] of [[left,L],[right,Rstep]]){
  const u=(foot-x)/size,v=(533+88*go(foot,279,498)-y)/size
  const ankle=v-9-19*h,knee=u*.61+13*h
@@ -222,10 +218,22 @@ function queen(n){
  s('M-20 -189Q-21 -150 3 -148Q22 -151 22 -187',W,2.8)
  const follow=amount*cos(phase-.42)
  arm(-25,-183,-45-11*swing,-134,-34-29*follow+21*settle,-93-23*settle,T)
- const hx=49+30*follow+65*raise-8*lean,hy=-88-12*amount-85*raise+12*settle-11*sin(pi*raise)
- arm(26,-179,50+10*swing+15*raise,-128-9*raise,hx,hy,T,true)
- // Hand-painted royal seal. Roll, paper edges and thumb share one pivot.
- at(hx,hy,-.22+.24*follow+.63*stride(98,118)-.09*settle,1,()=>{
+ // Hand passes inward, clears the chest, reaches and settles.
+ // The cuff follows the final tangent. The seal stays locked to the palm.
+ const [ax,ay,bx,by,hx,hy,roll]=pose(n,[
+ [244,56,-154,60,-119,52,-91,-.12],
+ [250,57,-153,62,-115,53,-91,-.12],
+ [254,61,-152,66,-116,48,-94,-.17],
+ [256,74,-146,74,-116,34,-112,-.22],
+ [258,78,-153,77,-95,31,-128,-.14],
+ [259,22,-112,88,-96,51,-145,-.06],
+ [260,31,-121,77,-103,67,-162,.06],
+ [263,53,-114,82,-124,96,-178,.29],
+ [266,50,-116,73,-121,111,-167,.40],
+ [271,48,-116,74,-121,103,-158,.28],
+ [276,48,-115,73,-122,104,-159,.29]])
+ sleeve(26,-179,ax+10*swing,ay,bx+24*follow,by-8*amount,hx+30*follow,hy-9*amount,T,'hold')
+ at(hx+30*follow,hy-9*amount,roll+.20*follow,.89,()=>{
  b(-10,-48,21,76,W,5);b(-12,-49,25,9,'#efbb6d',4)
  b(-11,19,23,7,'#efbb6d',3)
  b(-11,-24,23,8,R,2);gem(1,-19,8)
@@ -261,7 +269,7 @@ module.exports=function court(t){
  // A single impact, followed by held exposure.
  for(let j of [-1,1])at(640+j*191,628,0,1.069,()=>{
  pair(i=>{b(i*17-11,-87,22,84,W,5);e(i*17,-6,18,7,H)})
- robe(T,R);arm(-26,-177,-43,-126,8,-132,T);arm(26,-177,39,-143,-21,-125,T);face(0,-250,.94,j*.07*(go(n,9,14)-go(n,16,24)),'guard','stern',-j,blinkAt(n,j>0?14:16),0,{down:go(n,2,12)*1.6-.6,turn:-3*j})
+ robe(T,R);sleeve(-26,-177,-47,-133,-26,-126,13,-133,T);sleeve(26,-177,47,-145,29,-132,-20,-125,T);face(0,-250,.94,j*.07*(go(n,9,14)-go(n,16,24)),'guard','stern',-j,blinkAt(n,j>0?14:16),0,{down:go(n,2,12)*1.6-.6,turn:-3*j})
  })
  b(504,498,272,75,'#ae543d',6)
  for(let x of [525,730]){b(x,570,25,63,'#934229',5);b(x-4,610,33,13,Y,2)}
