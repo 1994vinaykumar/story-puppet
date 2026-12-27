@@ -51,7 +51,7 @@ function fleck(x,y,size){
  glow(x,y,size*3,'#84feff',.93);star(x,y,size,'#f4ffff')
  l(x-size*1.6,y,x+size*1.6,y,'#ddffffb0',1.5)
 }
-function passenger(n){
+function passenger(n,reply=false){
  const turn=go(n,43,59),lift=go(n,56,79),open=go(n,87,106),rest=go(n,114,131)
  at(385,687,0,1.62,()=>{
  for(let j of [-1,1])leg(32+11*j,-87,45+11*j,0,0,deep,1)
@@ -65,9 +65,9 @@ function passenger(n){
  e(x-34,y+9,5,7,P,K,1.8)
  const a=.13-.23*lift+.068*rest
  at(3+6*lift,-248-5*lift,a,1,()=>{
- const blink=(n>=52&&n<=54)||(n>=92&&n<=94)
- const focus=-.09+1.2*turn
- face('lead',blink?157:174,open>.4?'idea':'calm',focus)
+ const blink=(reply&&n>=263&&n<=266)||(n>=52&&n<=54)||(n>=92&&n<=94)
+ const focus=-.09+1.2*turn-(reply ? .48*go(n,252,268):0)
+ face('lead',blink?157:174,reply&&n>=263?'calm':open>.4?'idea':'calm',focus)
  if(!blink){
  for(let j of [-1,1]){
  const u=j*23+focus*7
@@ -82,11 +82,11 @@ function passenger(n){
  }))
  })
 }
-function interior(n,fixed){
+function interior(n,fixed,lens){
  const drift=go(n,0,83),close=!fixed&&n>=84
  const z=fixed?1:close?2.44+.12*go(n,84,133):1+.092*drift
  const fx=close?404:400,fy=close?282:302
- camera({x:fx,y:fy,screenX:close?473:400,screenY:close?340:302,zoom:z},()=>{
+ camera(lens||{x:fx,y:fy,screenX:close?473:400,screenY:close?340:302,zoom:z},()=>{
  b(-140,-120,1710,995,grad(0,690,'#4c6393','#283d68'),0,null)
  b(73,68,1129,454,'#0c1936',58,deep,6);b(84,80,1107,430,'#89b1bf',52,deep,4)
  clip(99,94,1077,400,42,()=>{
@@ -112,17 +112,17 @@ function interior(n,fixed){
  }
  b(-1,0,1300,57,'#1a2b50');b(187,15,900,23,'#ffd689',10,deep,4)
  glow(338,30,318,'#ffd281',.32)
- passenger(n)
+ passenger(n,!!lens&&n>=249)
  glow(681,259,330,'#5afaff',go(n,55,112)*.27)
  for(let x of [59,1219]){b(x-17,-8,34,770,'#18233f',6,deep,3);l(x-7,0,x-7,720,'#7d96b4',4)}
  })
- if(!fixed) {
+ if(!fixed&&!lens) {
  const x=1089+80*drift
  b(x,-8,41,748,'#111f3f',8,deep,4);l(x+4,0,x+4,720,'#adbcc3',5)
  }
  vignette(.36)
 }
-function whale(n){
+function whale(n,reply=false){
  const phase=(n-160)/24
  const tail=sin(phase)*49
  const curve='M-334 0C-307 -112 -128 -144 23 -83Q58 -91 87 -116Q83 -76 62 -66C165 -28 226 '+(tail+4)+' 288 '+(tail-20)+'L293 '+(tail+5)+'C182 '+(tail+57)+' 104 38 -54 78Q-272 142 -334 38Z'
@@ -142,7 +142,13 @@ function whale(n){
  p('M-27 0Q42 22 160 109Q56 117 -26 38Q-47 17 -27 0Z',grad(0,108,'#3266b9','#84eef9'),rim,3.5)
  s('M-19 23Q35 66 115 97','#b7f9ff',2.6)
  })
+ const lid=reply?go(n,149,154)-go(n,156,163):0
+ g.save()
+ g.translate(-167,6)
+ g.scale(1,1-.94*lid)
+ g.translate(167,-6)
  o(-167,6,12,'#1b2555','#a7faff',2.6);o(-170,2,4,W,null)
+ g.restore()
  s('M-189 -11Q-177 -24 -157 -16','#175382',4)
  let points=[[-279,-29],[-225,-64],[-161,-49],[-112,-79],[-30,-48],[28,-59],[81,-19],[143,-6],[203,tail*.56+7]]
  points.forEach(([x,y],i)=>{
@@ -174,17 +180,17 @@ function bridge(n){
  }
  })
 }
-function exterior(n,fixed){
+function exterior(n,fixed,lens){
  const reveal=go(n,135,229),z=fixed?1:1.32-.32*reveal
- camera({x:640,y:360,zoom:z,screenY:fixed?360:310+50*reveal},()=>{
+ camera(lens||{x:640,y:360,zoom:z,screenY:fixed?360:310+50*reveal},()=>{
  bay(n-135,.39)
  for(let i=0;i<63;i++){
  const x=wrap(619+i*71-(n-135)*1.98,1450)-70
  const y=263+89*sin(i*12.77+(n-135)*.022)+cos(i*18)*41
  fade(go(n,135,194),()=>star(x,y,3+2*sin(n*.14+i),rim))
  }
- const [x,y,a]=pose(n,[[135,1150,364,.23],[168,919,280,.21],[225,630,200,.02],[267,448,213,-.14],[300,325,243,-.16]])
- at(x,y,a,.84,()=>whale(n))
+ const [x,y,a]=track(n)
+ at(x,y,a,.84,()=>whale(n,!!lens))
  bridge(n)
  })
  if(!fixed){
@@ -204,3 +210,24 @@ function render(t,fixed){
  else exterior(n,fixed)
 }
 module.exports={nightline:t=>render(t,false),locked:t=>render(t,true)}
+
+function track(n){return pose(n,[[135,1150,364,.23],[168,919,280,.21],[225,630,200,.02],[267,448,213,-.14],[300,325,243,-.16]])}
+
+// The eye is a child of the moving whale. Track that point through its rotation.
+function eye(n){
+ const [x,y,a]=track(n)
+ return {x:x+.84*(-167*cos(a)-6*sin(a)),y:y+.84*(-167*sin(a)+6*cos(a))}
+}
+const lenses=require('./coverage.cjs')([
+ {name:'notice',start:0,end:84,view:n=>({x:400,y:302,screenX:400,screenY:302,zoom:1+.12*go(n,3,77),radius:135})},
+ {name:'listen',start:84,end:135,view:n=>({x:402,y:281,screenX:465,screenY:346,zoom:2.12+.13*go(n,84,122),radius:132})},
+ {name:'answer',start:135,end:175,view:n=>({...eye(n),screenX:831-98*go(n,135,174),screenY:339,zoom:2.95-.35*go(n,143,174),radius:46})},
+ {name:'scale',start:175,end:249,view:n=>({x:640,y:360,zoom:1.12-.12*go(n,175,232),radius:220})},
+ {name:'recognition',start:249,end:300,view:n=>({x:402,y:281,screenX:472,screenY:345,zoom:2.19-.16*go(n,257,294),radius:132})}
+],300)
+function reply(t){
+ const n=Math.round(t*30),lens=lenses[n]
+ if(n<135||n>=249)interior(n,false,lens)
+ else exterior(n,true,lens)
+}
+module.exports.reply=reply

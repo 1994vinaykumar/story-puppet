@@ -1,5 +1,9 @@
 # Release history
 
+## v1.6.0 — Reply preview (unreleased)
+
+Adds reusable shot timing and focus checks, a moving eye close-up and a final reaction. Retains the earlier camera treatments.
+
 ## v1.5.0 — Nightline preview (unreleased)
 
 Adds camera and lighting helpers, a night train sequence, a fixed-camera comparison and a stereo sound generator.
