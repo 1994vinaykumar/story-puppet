@@ -1,5 +1,9 @@
 # Release history
 
+## v1.5.0 — Nightline preview (unreleased)
+
+Adds camera and lighting helpers, a night train sequence, a fixed-camera comparison and a stereo sound generator.
+
 ## v1.4.0 — From the page to the stars
 
 Adds two configurable sequences, reusable drawing layers, scene-specific duration, sound cues and frame measurements. The original outputs retain their 300-frame default.

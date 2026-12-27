@@ -1,12 +1,18 @@
 # Story Puppet
 
-A small 2D animation toolkit for narrated stories. Generate seven original demos locally or add your own narration. The artwork is drawn directly in code. No image model, API credentials or downloaded character assets are needed.
+A small 2D animation toolkit for narrated stories. Generate eight original demos and a fixed-camera comparison locally or add your own narration. The artwork is drawn directly in code. No image model, API credentials or downloaded character assets are needed.
 
 ![Story Puppet demo frames](references/preview.jpg)
 
 ![Court poses](references/court.jpg)
 
 Use the signal scene for character movement and the court scene for period costumes. See [release notes](CHANGELOG.md).
+
+## Nightline · v1.5 preview
+
+![Mira on the night train](references/night.jpg)
+
+[Compare two camera treatments](references/camera.md) with identical acting and original stereo effects.
 
 ## From the page to the stars · v1.4
 
