@@ -1,0 +1,52 @@
+---
+name: story-puppet
+description: Create original narrated 2D explainer animations using reusable vector puppets, expressive pose changes, timed prop inserts and layered sets. Use for animation reference studies, HinduVerse story clips, short animatics, or building an episode shot by shot with frame-level checks.
+---
+
+# Story Puppet
+
+Deliver a playable film, editable scenes and a short record of what was checked. Use original drawings. Keep reference media, private voices and production credentials outside the skill.
+
+## Run the examples
+
+Use Node.js 22 or newer and FFmpeg with ffprobe and libx264. Run from this folder. Supply a new output filename on every run.
+
+```sh
+npm install
+npm run render -- dice dice.mp4
+npm run render -- dog dog.mp4
+npm run render -- mountain mountain.mp4
+npm run render -- dog narrated.mp4 my-voice.wav
+```
+
+Each example runs for 300 frames at 30 fps, 1920×1080. The first three commands render silent video. The optional track is padded or trimmed to ten seconds with short edge fades. Cut the narration at a natural pause first. If a line needs more time, change the shot length and encoder duration together or split at a pause. Preserve voice speed and pitch. The bundled timing is specific to the demos.
+
+## Direct the scene
+
+1. Listen to the real take. Mark the start of the key noun, action verb and pause in seconds. Multiply seconds by 30 and round for frame cues. Write a row for each shot with start, end, spoken cue, set, focal point, anticipation, contact and resting pose.
+2. Read [the timing study](references/timing.md) for the difference between a quick change and a readable hold. Start with a wide view, cut to the thing that matters, then show the consequence on a face. Rearrange these beats for the story. Avoid permanent text panels, decorative camera drift and repeated stills.
+3. Sketch at phone size. Use clear daylight, clean dark contours, flat color, large heads and small expressive features. Preserve negative space toward the gaze. Keep each set sparse but specific. Use dim lighting only when it carries meaning.
+4. Reuse the drawing functions in scripts/stage.cjs and scripts/scenes.cjs. Add a named function taking time in seconds and export it in scenes.cjs. Draw back to front using the logical 1280×720 stage. Clear every frame with sky. Wrap local transforms in at(x,y,radians,scale,draw). Compute every pose from time so a seek always yields the same drawing.
+5. Place person(x,y,scale,t,options) at the feet. Set kind to king, mother or krishna, or omit it for the plain rig. Set look and up from −1 to 1, positive toward screen right and down. Choose mood wow or sad, or grin for a smile. Use blinks in seconds. Set left and right to [elbowX,elbowY,handX,handY] in body coordinates. Shoulder pivots are at ±44,−220. Attach held props to the same transform including bob. Check the contact point at both extremes.
+6. Stage one dominant movement at a time. Try a 3–6 frame anticipation, 6–14 frame action and a brief settle. Use go(t,start,end) for ease and pop for accents. Hold the result through the key word. Choose a hard cut for a new question. For dialogue, switch mouth poses on voiced syllables and close on pauses. The supplied scenes use offscreen narration.
+7. Keep recurring characters and sets consistent across an episode. Reuse rigs with new business, framing and reactions. For longer films render shots separately, assemble to a single continuous voice master and verify sync at the last frame. Avoid a fresh audio fade at every cut.
+
+## Cue examples
+
+| Scene | Seconds | Staging |
+|---|---|---|
+|dice|0 / 2.70 / 4.60 / 7.93|Treasure leaves, dice tumble, crown returns on “second chance”, family closes in.|
+|dog|0 / 2.76 / 5.25 / 7.50|Wheel rotation follows distance, gates part, traveler turns, dog cocks its head.|
+|mountain|0 / 3.83 / 5.11 / 7.13|Raise the rock with the hand, follow the gaze, isolate the contact, drop to planted feet.|
+
+## Check every frame
+
+Use Python 3 with NumPy and a fresh output folder. The arguments are local video, start seconds, duration seconds and destination. Use zero-based media timestamps.
+
+```sh
+python3 -m pip install numpy
+python3 scripts/audit.py dog.mp4 0 10 review-dog
+ffprobe -v error -count_frames -show_entries stream=width,height,duration,nb_read_frames dog.mp4
+```
+
+Compare the ledger length with the expected frames. Read each sheet left to right, top to bottom, 100 consecutive frames per sheet. Inspect the original resolution around cuts, occlusions and contacts. A high pixel change can be a flash or pan. Watch at normal speed with sound to catch premature reveals, clipped words, sliding feet and ill-timed effects. Repair the scene and rerender. Report the precise interval examined and any limitations. Keep private sheets out of releases.

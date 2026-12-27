@@ -1,0 +1,15 @@
+const {spawn}=require('node:child_process'),{once}=require('node:events')
+const {c}=require('./stage.cjs'),scenes=require('./scenes.cjs')
+const [key,out,voice]=process.argv.slice(2)
+if(!Object.hasOwn(scenes,key)||!out)throw Error('Use node scripts/render.cjs dice|dog|mountain output.mp4 [voice.wav]')
+async function run(){
+ const ff=spawn('ffmpeg',['-v','error','-n','-f','rawvideo','-pix_fmt','rgba','-s','1920x1080','-r','30','-i','-',...(voice?['-i',voice,'-af','apad,atrim=duration=10,afade=t=in:d=0.012,afade=t=out:st=9.95:d=0.05','-c:a','aac','-b:a','192k']:[]),'-c:v','libx264','-preset','veryfast','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart','-t','10',out],{stdio:['pipe','ignore','inherit']})
+ const done=once(ff,'close')
+ for(let i=0;i<300;i++){
+  scenes[key](i/30)
+  if(!ff.stdin.write(Buffer.from(c.data())))await once(ff.stdin,'drain')
+ }
+ ff.stdin.end()
+ if((await done)[0])throw Error('Encoder failed')
+}
+run().catch(e=>{console.error(e);process.exitCode=1})

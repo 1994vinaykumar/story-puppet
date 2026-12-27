@@ -1,0 +1,4 @@
+interface:
+  display_name: "Story Puppet"
+  short_description: "Animate narrated stories with reusable vector puppets"
+  default_prompt: "Use $story-puppet to stage an original narrated sequence and check every frame."
