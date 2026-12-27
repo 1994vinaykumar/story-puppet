@@ -20,7 +20,11 @@ npm run render -- mountain mountain.mp4
 npm run render -- dog narrated.mp4 my-voice.wav
 ```
 
-Each example runs for 300 frames at 30 fps, 1920×1080. The first four render commands render silent video. The optional track is padded or trimmed to ten seconds with short edge fades. Cut the narration at a natural pause first. If a line needs more time, change the shot length and encoder duration together or split at a pause. Preserve voice speed and pitch. The bundled timing is specific to the demos.
+Each example above runs for 300 frames at 30 fps, 1920×1080. The first four render commands render silent video. The optional track is padded or trimmed to ten seconds with short edge fades. Cut the narration at a natural pause first. If a line needs more time, change the shot length and encoder duration together or split at a pause. Preserve voice speed and pitch. The bundled timing is specific to the demos.
+
+## Animate text, transit and maps
+
+Use [the journey guide](references/journey.md) for editable text windows, book turns, split screens, rail travel, thought bubbles and map transitions. Prefer edits in scripts/journey.json for new content. Use the exposed layers for new staging. The window scene lasts 150 frames. Journey lasts 300 frames.
 
 ## Stage a character entrance with v1.3
 

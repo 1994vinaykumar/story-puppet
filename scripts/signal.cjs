@@ -157,7 +157,8 @@ function face(role,n,mood,look){
  if(kid)for(let i=0;i<3;i++)o(j*(6+i*5),12+i%2*3,1.25,'#9f6649',null)
  }))
  if(role==='tech')l(-6,10,6,10)
- if(agent)p('M-18 36Q-8 16 8 22Q17 24 17 40L-4 35Z',W)
+ if(mood==='idea')e(0,34,8,10,'#a03d49',K,2)
+ else if(agent)p('M-18 36Q-8 16 8 22Q17 24 17 40L-4 35Z',W)
  else if(tense)p('M-16 38Q-13 25 -7 30Q0 23 7 30Q14 26 16 38Q7 35 0 38Q-9 35 -16 38Z',W)
  else if(kid&&n>=269&&n<=292){g.font='bold 22px sans-serif';g.fillStyle=K;g.fillText('?',-70,-65);s('M-8 36Q0 28 8 36',K,3)}
  else s(worried?'M-8 36Q0 28 8 36':guard?'M-7 32H7':smirk?'M-9 34Q4 39 14 26':'M-9 31Q0 42 10 31',K,3)
@@ -335,3 +336,6 @@ module.exports=function signal(t){
  badge(n)
  }
 }
+
+// Original actor library shared by the other sequences.
+module.exports.cast={jacket,face,faceAt,leg,sleeve,shoe,grad,star,roles}

@@ -1,5 +1,9 @@
 # Release history
 
+## v1.4.0 — From the page to the stars
+
+Adds two configurable sequences, reusable drawing layers, scene-specific duration, sound cues and frame measurements. The original outputs retain their 300-frame default.
+
 ## v1.3.0 — The Missing Star
 
 Adds an original museum investigation, suited characters, an entrance with planted footsteps, a screen-space name card, a scanner gesture and synthesized effects. Includes an updated motion ledger.

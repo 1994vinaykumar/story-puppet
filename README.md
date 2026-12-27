@@ -1,12 +1,18 @@
 # Story Puppet
 
-A small 2D animation toolkit for narrated stories. Generate five original silent demos locally or add your own narration. The artwork is drawn directly in code. No image model, API credentials or downloaded character assets are needed.
+A small 2D animation toolkit for narrated stories. Generate seven original demos locally or add your own narration. The artwork is drawn directly in code. No image model, API credentials or downloaded character assets are needed.
 
 ![Story Puppet demo frames](references/preview.jpg)
 
 ![Court poses](references/court.jpg)
 
 Use the signal scene for character movement and the court scene for period costumes. See [release notes](CHANGELOG.md).
+
+## From the page to the stars · v1.4
+
+![Reusable layouts and components](references/journey.jpg)
+
+[Render or customize the 5-second text and 10-second transit clips](references/journey.md). Configure the titles, book, date card and route map in scripts/journey.json.
 
 ## The Missing Star · v1.3
 
