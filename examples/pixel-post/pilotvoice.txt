@@ -1,0 +1,24 @@
+Mira has two pictures to send to a lighthouse. With the same shortcut, one could cost eight times as many bits.
+Here's the first picture. Eight rows of eight little lamps. Every lamp is either dark or bright.
+We could send a zero for dark and a one for bright. That's one bit per lamp.
+Eight times eight gives us sixty-four bits. Let's count just the picture data and leave out the envelope.
+Now look at that first row. All eight lamps are bright. Do we have to say bright eight times?
+Mira tries a shortcut. Say the color once, then say how many lamps in a row share it.
+She sets aside one bit for color and three bits for length. Every group now costs four bits.
+But three bits only count from zero to seven. How can we squeeze eight into that space?
+Here's the trick. Every group already has one lamp. Just count the extra lamps after it.
+A single lamp has zero extras. Eight lamps have seven extras. Both ends can use the same rule.
+Take the top stripe. One means bright. Three more ones mean seven extras. That's eight bright lamps.
+The second row flips to dark. Its first bit changes to zero. The length stays exactly the same.
+Start fresh for each row. Eight solid rows need just eight groups. Four bits each makes thirty-two.
+Half the original size! Now try Mira's second picture. It has the same number of lamps.
+In this checkerboard every lamp changes color from its neighbor. Each group ends as soon as it starts.
+Sixty-four groups at four bits each. Two hundred and fifty-six bits! The shortcut made this one bigger.
+At the lighthouse, Leo has the same codebook. He needs to know which way Mira sent each picture.
+They agree to add one bit at the start. Zero means individual lamps. One means groups.
+For the stripes, choose groups. Thirty-two bits plus the marker makes thirty-three. Watch them arrive.
+Leo reads the color, adds one to the length, and fills the row. The stripes come back exactly.
+For the checkerboard, send individual lamps. Even with the marker, that takes just sixty-five bits.
+Both messages cost ninety-eight bits, markers included. The originals took a hundred and twenty-eight.
+We saved thirty bits without losing a single lamp. But the pattern mattered more than the size.
+This is run-length encoding. When you find a long stretch of the same thing, try counting it.

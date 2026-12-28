@@ -1,0 +1,8 @@
+7.5 receive stripes open | Leo at the lighthouse | The sender and receiver need the same rules.
+7.5 wire stripes flag | One bit tells Leo how to read | Read the marker first.
+7.5 wire stripes send | Send the stripes in groups | 1 marker + 32 data bits = 33 bits
+7.5 receive stripes decode | Rebuild the stripes | Read the color. Add one. Fill the row.
+7.5 wire checker send | Send the checkerboard plain | 1 marker + 64 data bits = 65 bits
+7.5 ledger stripes sum | Two pictures, two choices | Both markers are included.
+7.5 ledger checker saved | The same 128 lamps | Every pixel comes back exactly.
+7.5 receive checker decode | Run-length encoding | Count long runs. Check the cost first.

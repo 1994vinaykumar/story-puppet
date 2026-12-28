@@ -1,0 +1,41 @@
+{
+  "tokenizer": "o200k_base",
+  "timing": "UTC whole seconds",
+  "passes": [
+    {
+      "minute": 1,
+      "object_tokens": 302,
+      "cue_tokens": 175,
+      "object_seconds": 9,
+      "cue_seconds": 6
+    },
+    {
+      "minute": 2,
+      "object_tokens": 291,
+      "cue_tokens": 164,
+      "object_seconds": 9,
+      "cue_seconds": 5
+    },
+    {
+      "minute": 3,
+      "object_tokens": 298,
+      "cue_tokens": 173,
+      "object_seconds": 9,
+      "cue_seconds": 6
+    }
+  ],
+  "wrappers": {
+    "control.cjs": {
+      "tokens": 115,
+      "seconds": 6
+    },
+    "episode.cjs": {
+      "tokens": 67,
+      "seconds": 4
+    }
+  },
+  "visual_modules": {
+    "visuals.cjs": 2416,
+    "station.cjs": 1499
+  }
+}

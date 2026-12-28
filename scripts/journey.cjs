@@ -250,3 +250,5 @@ module.exports={window:windowScene,journey}
 Object.defineProperty(module.exports,'layers',{value:{
  library,reader,carriage,rocket,tracks,office,atlas,galaxy,network
 }})
+// Public building blocks, kept out of the scene registry.
+Object.defineProperty(module.exports,"assets",{value:{sash,floor}})

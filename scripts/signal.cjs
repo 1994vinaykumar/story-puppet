@@ -366,3 +366,5 @@ module.exports=function signal(t){
 
 // Original actor library shared by the other sequences.
 module.exports.cast={jacket,face,faceAt,leg,sleeve,shoe,grad,star,roles}
+// Public building blocks, kept out of the scene registry.
+Object.defineProperty(module.exports,"assets",{value:{room,lock,shard,authority,witness,investigator,badge,beacon,thought}})

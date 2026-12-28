@@ -1,5 +1,11 @@
 # Release history
 
+## v2.1.0 — Local preview
+
+- Search an offline visual catalogue or query individual assets from the terminal.
+- Reuse the original modules with stable IDs and assemble timed scenes with compact cue sheets.
+- Add Pixel Post, a 24-shot technology story, with two equivalent plans, a guide narration script and reproducible source counts.
+
 ## v2.0.0 — Refined simplicity
 
 Hatchling C is now the default. The same direction applies to new stories and all eleven demos plus the locked-camera comparison.

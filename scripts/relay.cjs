@@ -94,3 +94,5 @@ function draw(t){
  vignette(.13)
 }
 module.exports=Object.assign(draw,{shots,hand,spark,socket})
+// Public building blocks, kept out of the scene registry.
+Object.defineProperty(module.exports,"assets",{value:{mira}})

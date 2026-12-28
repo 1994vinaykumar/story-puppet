@@ -90,3 +90,5 @@ function person(x,y,s,t,o={}){
  })
 }
 module.exports={c,g,ink,gold,light,teal,red,cream,hair,pi,sin,cos,cl,ease,go,pop,at,path,line,box,oval,dot,sky,shine,cloud,jewel,crown,person}
+// Public building blocks, kept out of the scene registry.
+Object.defineProperty(module.exports,"assets",{value:{crown,feather,jewel,cloud,shine,person}})

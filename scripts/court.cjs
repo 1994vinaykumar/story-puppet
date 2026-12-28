@@ -309,3 +309,5 @@ function mirrorAt(j,n){
  for(let i=-1;i<=1;i++)at(0,0,i*.42,1,()=>l(78+45*q,0,124+4*q,0,W,6*(1-q)))
  }))
 }
+// Public building blocks, kept out of the scene registry.
+Object.defineProperty(module.exports,"assets",{value:{hall,windowArch,lotus,lamp,gem,seated,rival,queen,die,thought}})

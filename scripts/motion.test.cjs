@@ -46,8 +46,8 @@ test('mountain close-up keeps visible mouth ink through the turn',()=>{
    assert.ok(ink>180,'missing mouth at '+n)
  }
 })
-test('all twelve outputs redraw consistently after seeking',()=>{
- for(const key of "court dice dog mountain signal journey window nightline locked reply relay hatch".split(" "))assert.equal(typeof scenes[key],"function",key)
+test('all catalogue outputs redraw consistently after seeking',()=>{
+ for(const key of "court dice dog mountain signal journey window nightline locked reply relay hatch pixel-post".split(" "))assert.equal(typeof scenes[key],"function",key)
  for(const [name,draw] of Object.entries(scenes)){
   const frames=draw.frames||300
   assert.ok(Number.isInteger(frames)&&frames>0)

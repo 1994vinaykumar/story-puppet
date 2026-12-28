@@ -173,3 +173,5 @@ function hatch(t){
  vignette(.09)
 }
 module.exports=Object.assign(hatch,{egg,actor,shots,cap,chirps})
+// Public building blocks, kept out of the scene registry.
+Object.defineProperty(module.exports,"assets",{value:{garden,chick,drawEgg,person}})

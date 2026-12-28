@@ -1,0 +1,8 @@
+7.5 host stripes pair | The lighthouse puzzle | Two pictures. Which takes longer?
+7.5 grid stripes reveal | A postcard made of lights | 8 rows × 8 lamps = 64 pixels
+7.5 strip stripes raw | Read one row from left to right | Dark = 0     •     Bright = 1
+7.5 grid stripes bits | The plain message | Picture data only, before any markers
+7.5 host stripes wonder | Spot the repetition | Eight in a row. Can we say it once?
+7.5 strip stripes count | One color, one stretch | A run is a string of identical neighbors.
+7.5 packet stripes encode | A four-bit group | 1 color bit + 3 length bits
+7.5 packet stripes range | The numbers stop at seven | How do we describe eight lamps?

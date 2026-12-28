@@ -227,3 +227,5 @@ function reply(t){
 }
 module.exports.reply=reply
 Object.defineProperty(module.exports,"layers",{value:{bay,bridge,whale}})
+// Public building blocks, kept out of the scene registry.
+Object.defineProperty(module.exports,"assets",{value:{sky,skyline,passenger,interior,exterior,fleck}})

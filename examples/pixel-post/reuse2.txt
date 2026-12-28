@@ -1,0 +1,8 @@
+7.5 strip stripes extra | Count only the extras | Start at zero for the first lamp.
+7.5 packet single encode | A run of one | No extras needed. The length bits are 000.
+7.5 packet stripes encode | Eight bright lamps | 1 means bright. 111 means seven more.
+7.5 packet stripes dark | Eight dark lamps | Only the color bit changes.
+7.5 grid stripes rows | One group per stripe | Reset at the start of each row.
+7.5 compare stripes score | The shortcut works | 64 bits become 32. Now try the checkerboard.
+7.5 strip checker change | Every lamp changes color | Each run is just one lamp long.
+7.5 compare checker score | The shortcut backfires | Four times the plain message!

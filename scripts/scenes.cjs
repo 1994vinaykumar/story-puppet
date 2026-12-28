@@ -184,3 +184,5 @@ function mountain(t){
  }
 }
 module.exports={dice,dog,mountain}
+// Public building blocks, kept out of the scene registry.
+Object.defineProperty(module.exports,"assets",{value:{palace,heavens,pup,rock,cart,die}})
