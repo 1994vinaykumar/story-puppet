@@ -1,3 +1,4 @@
+const {portrait}=require('./acting.cjs')
 // Star Relay. Stage coordinates, 30 fps.
 const {at,go,p,s,b,o,e,l,star,grad,sin,cos,K,W,Y,D}=require('./parts.cjs')
 const {bay,bridge,whale}=require('./nightline.cjs').layers
@@ -34,9 +35,12 @@ function mira(n){
    at(0,-77,.07*lift,1,()=>at(0,77,0,1,()=>{
      jacket('lead')
      sleeve('lead',-21,-176,-42,-115,-41,-121,-34-10*lift,-95-29*lift,false)
-     const blink=[40,91,190].some(k=>Math.abs(k-n)<2)
-     at(3,-247+nod*7,.16-.36*go(n,24,67)+.18*nod,1,()=>{
-       face('lead',blink?157:174,n<32?'worry':n<176?'idea':'calm',.95)
+     const answer=go(n,176,191)
+     const state=portrait(n,{cue:20,blinks:[40,91,190],look:.91,
+       dy:3.7-6.3*go(n,19,32)+3.6*lift-3*go(n,91,100)+2*answer,
+       wow:go(n,29,40)*(1-answer),joy:answer,curiosity:.45*(1-answer)})
+     at(3,-247+nod*7+.6*state.pop,.16-.36*go(n,24,67)+.18*nod,1,()=>{
+       face('lead',n,'calm',0,state)
        s('M45 -60Q77 -34 67 10L73 42','#8cf4ff',2)
        if(n<176)glow(40,30,60,'#ffce74',.23)
      })
@@ -66,16 +70,16 @@ function draw(t){
      for(let j=Math.min(n-90,23);j>0;j--){
        const [a,c]=spark(Math.max(90,n-j))
        o(a,c,(24-j)*.17,'#ffde85',null)
-       if(j%4===0)star(a,c+13*sin(n*.2+j),5,'#fffcd6')
+       if(j%8===0)star(a,c+13*sin(n*.2+j),5,'#fffcd6')
      }
    })
    const burst=go(n,139,146)-go(n,146,162)
-   glow(x,y,102+burst*150,'#ffbf42',.94)
+   glow(x,y,86+burst*115,'#ffbf42',.71)
    at(x,y,.12*sin(n*.08),1,()=>{
      star(0,0,25+burst*24,Y);star(0,0,16+burst*16,W)
    })
    fade(go(n,143,147)-go(n,158,181),()=>{
-     for(let j=0;j<16;j++){
+     for(let j=0;j<8;j++){
        const r=(30+j%4*21)*go(n,143,180)
        star(x+r*cos(j*2.4),y+r*sin(j*2.4),3+j%5,Y)
      }
@@ -87,6 +91,6 @@ function draw(t){
      fade(go(u,146,150)-go(u,160,184),()=>{glow(a,c,44,'#ffbd56');star(a,c,14,Y)})
    }))
  })
- vignette(.23)
+ vignette(.13)
 }
 module.exports=Object.assign(draw,{shots,hand,spark,socket})

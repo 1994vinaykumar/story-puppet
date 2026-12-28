@@ -1,57 +1,50 @@
-# Story Puppet
+# Story Puppet 2.0
 
-A small 2D animation toolkit for narrated stories. Generate eleven original demos and a fixed-camera comparison locally or add your own narration. The artwork is drawn directly in code. No image model, API credentials or downloaded character assets are needed.
+Draw original 2D stories with simple shapes, expressive faces and grounded movement. A glance leads the turn, a hand stays attached to the prop and the second character reacts a beat later. Version 2.0 brings the direction of Hatchling C to the classic, court and modern rigs.
 
-![Story Puppet demo frames](references/preview.jpg)
+[Download the skill](https://github.com/1994vinaykumar/story-puppet/releases/download/v2.0.0/story-puppet-v2.0.0.zip) · [Watch Hatchling](https://github.com/1994vinaykumar/story-puppet/releases/download/v2.0.0/Hatchling-v2.0.mp4) · [Download all 12 MP4s](https://github.com/1994vinaykumar/story-puppet/releases/download/v2.0.0/Story-Puppet-Demos-v2.0.0.zip)
 
-![Court poses](references/court.jpg)
+![Scenes from Story Puppet 2.0](references/preview.jpg)
 
-Use the signal scene for character movement and the court scene for period costumes. See [release notes](CHANGELOG.md).
+## Start here
 
-## Hatchling · v1.8
-
-![Two gardeners lift a hatching egg](references/hatch.jpg)
-
-[Watch Hatchling](https://github.com/1994vinaykumar/story-puppet/releases/download/v1.8.0/Hatchling-v1.8.mp4) · [Download the skill ZIP](https://github.com/1994vinaykumar/story-puppet/releases/download/v1.8.0/story-puppet-v1.8.0.zip)
-
-[Render the ten-second greenhouse scene](references/hatch.md) or reuse its shared grips, shell flight and synchronized stereo cues.
-
-## Star Relay · v1.7
-
-![A glowing star travels from Mira’s hand to a passing whale](references/relay.jpg)
-
-[Watch the ten-second film](https://github.com/1994vinaykumar/story-puppet/releases/download/v1.7.0/Star-Relay-v1.7.mp4) or [adapt the moving handoff](references/relay.md) for your own actors.
-
-## Reply · v1.6
-
-[Render the five-shot edit](references/reaction.md) with an eye-tracking close-up, a reciprocal blink and a final reaction.
-
-## Nightline · v1.5
-
-![Mira on the night train](references/night.jpg)
-
-[Compare two camera treatments](references/camera.md) with identical acting and original stereo effects.
-
-## From the page to the stars · v1.4
-
-![Reusable layouts and components](references/journey.jpg)
-
-[Render or customize the 5-second text and 10-second transit clips](references/journey.md). Configure the titles, book, date card and route map in scripts/journey.json.
-
-## The Missing Star · v1.3
-
-![Mira Vale investigates](references/signal.jpg)
-
-Run `npm run render -- signal signal.mp4` after installation. For the original effects track, run `python3 scripts/foley.py signal.wav` followed by `npm run render -- signal sound.mp4 signal.wav`.
-
-## Quick start
-
-Install Node.js 22+ and FFmpeg with libx264. In this directory run
+Extract the skill ZIP and open the story-puppet folder. Use Node.js 22 or newer, FFmpeg with libx264 and ffprobe. Choose fresh output names. The artwork and sound cues are generated locally.
 
 ```sh
 npm install
-npm run render -- court court.mp4
-npm run render -- dice first.mp4
+npm test
+node scripts/hatch-sound.cjs hatch.wav
+npm run render -- hatch hatch.mp4 hatch.wav
 ```
 
-For agent use, copy this folder as story-puppet into your agent’s skills directory. Open [SKILL.md](SKILL.md) for the full workflow, audio options and review commands. See [the editing study](references/timing.md) for the reference observations. Only numerical measurements and commentary from the study are included. The preview image shows original demo artwork.
+For agent use, place the extracted story-puppet folder in your skills directory. [SKILL.md](SKILL.md) covers narration and review. [Refined simplicity](references/direction.md) includes a complete scene to adapt. Existing scene names, custom audio arguments and journey.json are supported. Expect visual changes when rerendering older scenes.
+
+## Pick a scene
+
+| Render key | What to study |
+| --- | --- |
+| hatch | [Two hands on one load, a hatching egg and a curious chick](references/hatch.md) |
+| dice, dog, mountain | [Planted steps, a delayed head tilt and a sustained lift](references/direction.md) |
+| court | [A seated reaction, walking entrance and decree](SKILL.md#use-the-court-rig-for-character-scenes) |
+| signal | [A witness and an investigator](SKILL.md#stage-a-character-entrance-with-the-missing-star) |
+| window, journey | [A book, a train ride, a split screen and a map](references/journey.md) |
+| nightline, locked | [One encounter through two camera treatments](references/camera.md) |
+| reply | [An exchange of glances](references/reaction.md) |
+| relay | [A moving handoff to a whale](references/relay.md) |
+
+All films are 1080p at 30 fps. Window lasts five seconds. The other eleven outputs last ten seconds. Court, dice, dog and mountain leave room for your narration. The eight remaining MP4s include companion effects. You can supply your own audio as the last argument to any render.
+
+```sh
+npm run render -- dog story.mp4 narration.wav
+python3 scripts/foley.py signal.wav
+npm run render -- signal signal.mp4 signal.wav
+```
+
+## More examples
+
+![Court](references/court.jpg)
+![The Missing Star](references/signal.jpg)
+![Journey](references/journey.jpg)
+![Nightline and Reply](references/night.jpg)
+
+[Release notes](CHANGELOG.md) · [Frame checks](references/checks.md) · [Earlier A/B/C comparison](https://github.com/1994vinaykumar/story-puppet/releases/tag/hatchling-abc-preview) · [MIT license](LICENSE)

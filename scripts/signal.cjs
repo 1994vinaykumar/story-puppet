@@ -45,7 +45,7 @@ function room(n){
  o(0,0,142,'#e0e7ef');o(0,0,125,grad(-125,213,dark?'#202556':'#738ee2',dark?'#a35f91':'#ffe4b0'))
  for(let i=0;i<12;i++)o(134*cos(i*pi/6),134*sin(i*pi/6),3,'#8491ad',null)
  g.save();g.beginPath();g.arc(0,0,124,0,2*pi);g.clip()
- for(let i=0;i<22;i++)star(sin(i*29)*112,cos(i*13)*57-55,1+i%4)
+ for(let i=0;i<10;i++)star(sin(i*29)*112,cos(i*13)*57-55,1+i%4)
  o(52,-54,20,'#fff6bd',null)
  b(-125,48,252,88,'#63b9db',0,null)
  for(let i=-6;i<=6;i++){
@@ -121,7 +121,7 @@ const roles={
 function face(role,n,mood,look,acting={}){
  const [coat,skin,hair,tie]=roles[role],lead=role==='lead',kid=role==='pilot',agent=role==='chief',guard=role==='scout'
  const blink=(...a)=>a.some(v=>Math.abs(n-v)<1.7)
- const closed=acting.closed??(lead?blink(157,214,256):kid?blink(79,119,190,268):agent?blink(120):blink(15,100))
+ const closed=acting.lid!=null?acting.lid>.84:acting.closed??(lead?blink(157,214,256):kid?blink(79,119,190,268):agent?blink(120):blink(15,100))
  if(lead){p('M-65 16Q-88 -78 -1 -77Q84 -75 69 10L76 52Q54 60 31 43H-39Q-68 62 -80 46Z',hair)}
  both(j=>{e(j*62,9,10,13,skin);if(lead)o(j*65,22,5,T)})
  e(0,0,64,64,skin)
@@ -145,16 +145,17 @@ function face(role,n,mood,look,acting={}){
  b(-56,-55,112,17,K,4);e(0,-36,83,10,'#996b45')
  }
  }
+ if(acting.paint){acting.paint();return}
  const worried=mood==='worry',smirk=lead&&n>=258,tense=kid&&n<153
  at(look*5,acting.dy||0,0,1,()=>{
  both(j=>at(j*23,10,0,1,()=>{
  const half=guard||smirk
- at(0,-17-(smirk&&j>0?8:0),j*(worried?.36:agent?-.37:0),1,()=>s(smirk&&j<0||guard?'M-9 0H9':'M-10 1Q-2 -5 9 1',K,3))
+ at(0,-17-(j>0?4*(acting.brow||0):0)-(smirk&&j>0?8:0),j*(worried?.36:agent?-.37:0),1,()=>s(smirk&&j<0||guard?'M-9 0H9':'M-10 1Q-2 -5 9 1',K,3))
  if(closed)s('M-9 0Q0 7 9 0',K,2.8)
  else if(acting.focus){
    const x=look*4,y=acting.dy*.55,h=acting.wide?12:9
    e(0,0,10,h,W,K,1.4);e(x,y,5,h*.68,K,null);o(x-1.6,y-2,1.8,W,null)
- }else{e(look*2,0,4.7,half?4:7,K,null);if(half)l(-10,-3,10,-3,K,3);else o(look*2-1.2,-2,1.3,W,null)}
+ }else{e(look*2,0,4.7,(half?4:7)*(1-(acting.lid||0)),K,null);if(half)l(-10,-3,10,-3,K,3);else o(look*2-1.2,-2,1.3,W,null)}
  if(role==='tech')b(-17,-9,34,20,'#d6edfa6e',4,K,2)
  if(lead)e(8*j,11,7,2.5,'#f8ae93',null)
  if(kid)for(let i=0;i<3;i++)o(j*(6+i*5),12+i%2*3,1.25,'#9f6649',null)
@@ -221,7 +222,27 @@ function authority(r,x,y,n,j){
  }))
  }))
 }
-function faceAt(r,n,x,y,a,look){at(x,y,a,1,()=>face(r,n,r==='pilot'?'worry':'calm',look))}
+function faceAt(r,n,x,y,a,look){
+ const {reaction,beat,lids}=require('./motion.cjs')
+ const pilot=r==='pilot',lead=r==='lead',late=n>=153
+ const cue=lead?248:pilot?(late?255:41):r==='chief'?38:r==='tech'?66:9
+ const rx=reaction(n,{cue,delay:pilot?3:0,effort:pilot&&!late?beat(n,45,56,115,141):0})
+ if(pilot||lead){
+   const {portrait}=require('./acting.cjs')
+   const worry=pilot&&!late?beat(n,43,56,116,144):0
+   const state=portrait(n,{cue,delay:pilot?3:0,blinks:pilot?[78,118,187,263]:[161,211,252],
+     side:pilot?1:-1,freckles:pilot,look:pilot?(late?-.88:.85-1.7*rx.gaze+1.62*go(n,71,78)):look+.49*rx.gaze,
+     dy:lead?3*beat(n,247,252,265,276):late?1+2*rx.gaze:2*worry,
+     strain:worry*.88,wow:pilot&&late?.8*rx.gesture:0,joy:lead?.75*go(n,266,281):0,curiosity:.39})
+   at(x,y+.7*rx.pop+rx.tremor,a+.09*rx.head,1,()=>{
+     face(r,n,'calm',look,state)
+     if(worry>.02)at(50,-12+25*worry,0,worry,()=>p('M0 -12Q-13 8 0 10Q12 8 0 -12','#8fdefb',K,1.4))
+   })
+ }else{
+   const centers=r==='chief'?[120]:r==='tech'?[100]:[15,100]
+   at(x,y+.48*rx.pop,a+.055*rx.head,1,()=>face(r,n,'calm',look*(.65+.35*rx.gaze),{lid:lids(n,centers),brow:rx.brow}))
+ }
+}
 function witness(n){
  const night=n<153
  at(night?639:751,night?664:648,0,1,()=>{
@@ -309,7 +330,7 @@ function investigator(n){
  [271,42,-121,77,-132,101,-146,0],
  [278,42,-122,77,-133,102,-147,0]])
  const hx=h-17*shift,hy=k-9*w
- if(n>265)for(let j=0;j<3;j++){
+ if(n>265)for(let j=0;j<2;j++){
  let f=(n-266-j*9)/32
  if(f>=0&&f<=1)o(hx+13,hy-12,13+f*125,'#ffffff00','rgba(220,63,63,'+(.62*(1-f))+')',2.6)
  }
@@ -319,6 +340,7 @@ function investigator(n){
  b(-4,-33,37,35,'#343e55',5);b(-2,-32,32,4,'#687890',2,null)
  for(let i=0;i<3;i++)l(16,-21+i*5,28,-21+i*5,K,1.4)
  o(7,-17,6,'#ed5363',K,1.6);o(6,-18,2,W,null)
+ g.scale(...require('./motion.cjs').pressure(go(n,252,263)))
  p('M-8 -3Q-3 -10 2 -7Q10 -7 9 1Q8 8 -1 8Q-11 8 -8 -3Z',roles.lead[1],K,1.7)
  })
  faceAt(r,n,0,-251,-.36*lean,.42)

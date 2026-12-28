@@ -1,3 +1,4 @@
+const {reaction,pressure}=require('./motion.cjs')
 // Canvas coordinates in a 1280 x 720 stage. All poses evaluated in seconds.
 const {createCanvas,Path2D}=require('@napi-rs/canvas')
 const ink='#30232c',gold='#ffbc36',light='#fff1a6',teal='#087977',red='#cf4144',cream='#fff3d9',hair='#312331',pi=Math.PI
@@ -32,28 +33,40 @@ function face(t,o){
  if(blue){for(let i=0;i<7;i++)dot((i-3)*27,-61+11*cos(i*2),21,hair,hair);feather()}
  if((king||blue)&&!o.noCrown)at(0,-65-(o.rise||0),o.spin||0,blue?.85:1,crown)
  if(mom){path('M-101 -15Q-2 -163 102 -18Q103 -113 0 -123Q-96 -119 -101 -15Z',red);path('M-98 -23Q0 -168 99 -24',null,gold,9)}
- let surprised=mood==='wow',sad=mood==='sad',blink=!!o.blink
+ const surprised=o.wide??Number(mood==='wow'),sad=o.sorrow??Number(mood==='sad')
+ const {blink,brow}=o.acting
+ const joy=o.joy??Number(!!o.grin&&!sad&&!surprised)
  for(let j of [-1,1])at(j*40,13,0,1,()=>{
    oval(j*15,29,16,6,'#f5796670',null)
-   if(blink)path('M-14 0Q0 10 14 0',null,ink,5)
-   else{let h=surprised?21:16;oval(0,0,13,h,'#fffdf9',ink,2);oval(look*5,up*5,8,h-4,ink,null);dot(look*5-2,up*5-5,3,'white',null)}
-   at(0,surprised?-35:-26,sad?j*.4:0,1,()=>path('M-14 1Q-2 -7 14 1',null,hair,5))
+   if(blink>.84)path('M-14 0Q0 10 14 0',null,ink,5)
+   else at(0,0,0,1,()=>{
+     g.scale(1,1-blink)
+     let h=16+5*surprised-3*o.effort
+     oval(0,0,13,h,'#fffdf9',ink,2);oval(look*5,up*4,8,h-4,ink,null)
+     dot(look*5-2,up*4-5,3,'white',null)
+   })
+   at(0,-26-8*surprised-(j>0?6*brow:0),j*(sad*.4-.32*o.effort),1,()=>path('M-14 1Q-2 -7 14 1',null,hair,5))
  })
  if(mom)dot(0,-20,6,red,null);else if(king||blue){path('M-7 -33L-5 -17Q0 -6 5 -17L7 -33',null,cream,5);line(0,-29,0,-18,red,3)}
- if(surprised)oval(0,54,10,14,'#842b3c')
- else if(sad)path('M-12 57Q0 46 13 57',null,ink,4)
- else if(o.grin) {path('M-24 47Q0 52 24 47Q0 97 -24 47','#943744');path('M-17 51H17L13 57H-13Z','white',null)}
- else path('M-18 47Q0 65 18 47',null,ink,4)
+ const width=18-8*surprised+6*joy-4*sad
+ const curve=13-25*sad-14*surprised-10*joy-10*o.effort
+ const gap=25*surprised+18*joy+5*o.effort
+ at(0,king?56:51,0,1,()=>{
+   if(gap<1)path('M-'+width+' 0Q0 '+curve+' '+width+' 0',null,ink,4)
+   else path('M-'+width+' 0Q0 '+(curve-gap*.87)+' '+width+' 0Q0 '+(curve+gap)+' -'+width+' 0Z','#943744',ink,3)
+ })
  if(king)path('M0 34C-14 21 -31 50 -47 29Q-43 56 0 43Q43 56 47 29C31 50 14 21 0 34',hair,ink,2)
 }
 // Parent pivot at the feet. Hands and elbow poles are local to the shoulder rig.
 function person(x,y,s,t,o={}){
  const skin=o.kind==='krishna'?'#87cef4':o.skin||'#ffd09c',coat=o.coat||teal
+ const effort=o.effort||0,acting=reaction(t*30,{cue:o.cue??35,delay:o.delay||0,effort,blinks:(o.blinks||[1.3,4.5,8.4]).map(k=>k*30)})
  let walk=o.walk||0,phase=o.phase??t*10,bob=-Math.abs(cos(phase))*7*walk+2*sin(t*3)
  at(x,y,0,s,()=>{
  oval(0,1,109,13,'#43314837',null)
  for(let j of [-1,1]){
  let dx=j*(28+walk*sin(phase)*49),lift=Math.max(0,j*cos(phase))*25*walk
+ if(o.stride){const [foot,h]=o.stride.feet[j>0?1:0];dx=j*18+(foot-x)/s;lift=h}
  line(j*21,-113,dx,-15-lift,ink,36);line(j*21,-113,dx,-15-lift,skin,29)
  oval(dx+5,-10-lift,26,11,o.bare?skin:hair)
  }
@@ -65,11 +78,14 @@ function person(x,y,s,t,o={}){
  path('M-32 -241Q0 -161 32 -241',null,gold,8)
  for(let j of [-1,1]){
  let [ex,ey,hx,hy]=(j<0?o.left:o.right)||[j*70,-172,j*77+walk*j*sin(phase)*23,-117]
- for(let [col,w] of [[ink,32],[skin,25]]){line(j*44,-220,ex,ey,col,w);line(ex,ey,hx,hy,col,w)}
- line(j*45,-221,(ex+j*45)/2,(ey-221)/2,ink,41);line(j*45,-221,(ex+j*45)/2,(ey-221)/2,coat,34)
- at(hx*.82+ex*.18,hy*.82+ey*.18,Math.atan2(hy-ey,hx-ex),1,()=>box(-5,-15,10,30,gold,4,ink,2));dot(hx,hy,17,skin)
+ ex+=2*acting.tremor
+ const arm='M'+j*44+' -220Q'+ex+' '+ey+' '+hx+' '+hy
+ for(let [col,w] of [[ink,32],[skin,25]])path(arm,null,col,w)
+ const endX=.5625*j*44+.375*ex+.0625*hx,endY=-220*.5625+.375*ey+.0625*hy
+ line(j*44,-220,endX,endY,ink,41);line(j*44,-220,endX,endY,coat,34)
+ at(hx*.82+ex*.18,hy*.82+ey*.18,Math.atan2(hy-ey,hx-ex),1,()=>box(-5,-15,10,30,gold,4,ink,2));at(hx,hy,0,1,()=>{g.scale(...pressure(effort));dot(0,0,17,skin)})
  }
- at(0,-324,o.tilt||0,1,()=>face(t,{...o,skin,blink:(o.blinks||[1.3,4.5,8.4]).some(k=>Math.abs(t-k)<.067)}))
+ at(0,-324+acting.pop+acting.tremor,(o.tilt||0)+.06*acting.settle,1,()=>face(t,{...o,skin,acting,effort}))
  })
  })
 }

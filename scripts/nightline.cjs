@@ -1,3 +1,4 @@
+const {portrait}=require('./acting.cjs')
 // Nightline • one story, two camera treatments. Timed in 30 fps exposures.
 const {K,W,Y,T,P,D,p,s,b,e,o,l,at,g,go,pi,cos,sin,grad,star,clip,cover}=require('./parts.cjs')
 const {camera,glow,vignette,fade}=require('./camera.cjs')
@@ -10,7 +11,7 @@ function sky(n){
  const tone=grad(-70,650,'#111947','#fc9e87')
  tone.addColorStop(.45,'#394794');tone.addColorStop(.76,'#ab76bb')
  b(-200,-180,1760,1050,tone,0,null)
- for(let i=0;i<158;i++){
+ for(let i=0;i<70;i++){
  let x=wrap(41+i*437,1517)-88,y=wrap(i*239,380)-36
  if(i%15===0)star(x,y,4+sin(n*.087+i)*1.6)
  else o(x,y,.65+i%3*.31,'#e4e8ffb0',null)
@@ -42,13 +43,13 @@ function skyline(n,pace,y,scale,color,windows){
 function bay(n,pace){
  sky(n);skyline(n,.51*pace,486,.66,'#62579a',false);skyline(n,1.6*pace,538,.91,'#323665',true)
  b(-130,536,1570,319,grad(535,220,'#995c91','#152f5a'),0,null)
- for(let i=0;i<93;i++){
+ for(let i=0;i<42;i++){
  const x=wrap(i*571-pace*n*.83,1510)-112,y=542+wrap(i*47,182)
  l(x,y,x+9+32*(1+sin(i+n*.045)),y,i%3?'#fed6b541':'#ffd47796',i%2?1.75:3)
  }
 }
 function fleck(x,y,size){
- glow(x,y,size*3,'#84feff',.93);star(x,y,size,'#f4ffff')
+ glow(x,y,size*2.4,'#84feff',.55);star(x,y,size,'#f4ffff')
  l(x-size*1.6,y,x+size*1.6,y,'#ddffffb0',1.5)
 }
 function passenger(n,reply=false){
@@ -63,19 +64,13 @@ function passenger(n,reply=false){
  cover(book,x,y,-.48-.37*lift,.24,false)
  sleeve('lead',-18,-179,-56,-139,-16,-112+lift*24,x-39,y+13,true)
  e(x-34,y+9,5,7,P,K,1.8)
- const a=.13-.23*lift+.068*rest
- at(3+6*lift,-248-5*lift,a,1,()=>{
- const blink=(reply&&n>=263&&n<=266)||(n>=52&&n<=54)||(n>=92&&n<=94)
- const focus=-.09+1.2*turn-(reply ? .48*go(n,252,268):0)
- face('lead',blink?157:174,reply&&n>=263?'calm':open>.4?'idea':'calm',focus)
- if(!blink){
- for(let j of [-1,1]){
- const u=j*23+focus*7
- e(u,10,4.9+2.7*open,7+2.8*open,deep,null)
- o(u+1,7,1.8+open,'white',null)
- if(open>.12)star(u+3,10,3*open,rim)
- }
- }
+ const smile=reply?go(n,261,275):0
+ const state=portrait(n,{cue:43,blinks:reply?[52,92,264]:[52,92],
+   look:-.09+1.04*go(n,43,49)-.21*smile,dy:3.7-6*turn+1.8*smile,
+   wow:open*(1-smile),joy:.34*(1-turn)+smile,curiosity:turn*.62*(1-open)})
+ const a=.13-.23*lift+.068*rest-.08*state.settle+.085*smile
+ at(3+6*lift,-248-5*lift+.52*state.pop,a,1,()=>{
+ face('lead',n,'calm',0,state)
  fade(.16+.65*turn,()=>s('M44 -60Q78 -33 67 10L73 42',rim,2))
  fade(.42*turn,()=>s('M57 29Q48 52 20 60',rim,2.7))
  })
@@ -120,13 +115,13 @@ function interior(n,fixed,lens){
  const x=1089+80*drift
  b(x,-8,41,748,'#111f3f',8,deep,4);l(x+4,0,x+4,720,'#adbcc3',5)
  }
- vignette(.36)
+ vignette(.18)
 }
 function whale(n,reply=false){
  const phase=(n-160)/24
  const tail=sin(phase)*49
  const curve='M-334 0C-307 -112 -128 -144 23 -83Q58 -91 87 -116Q83 -76 62 -66C165 -28 226 '+(tail+4)+' 288 '+(tail-20)+'L293 '+(tail+5)+'C182 '+(tail+57)+' 104 38 -54 78Q-272 142 -334 38Z'
- glow(-63,0,376,'#53e8ff',.61)
+ glow(-63,0,320,'#53e8ff',.36)
  at(282,tail,-.27+.35*cos(phase),1,()=>{
  p('M-9 10Q-5 -94 116 -98Q104 -36 44 1Q96 0 141 57Q42 85 -9 10Z',grad(-87,152,'#8efffb','#5272df'),rim,4)
  s('M8 0Q38 -59 93 -82M12 10Q75 20 115 48','#c6ffff',3)
@@ -149,7 +144,7 @@ function whale(n,reply=false){
  g.translate(167,-6)
  o(-167,6,12,'#1b2555','#a7faff',2.6);o(-170,2,4,W,null)
  g.restore()
- s('M-189 -11Q-177 -24 -157 -16','#175382',4)
+ at(0,-4*lid,0,1,()=>s('M-189 -11Q-177 -24 -157 -16','#175382',4))
  let points=[[-279,-29],[-225,-64],[-161,-49],[-112,-79],[-30,-48],[28,-59],[81,-19],[143,-6],[203,tail*.56+7]]
  points.forEach(([x,y],i)=>{
  if(i)l(...points[i-1],x,y,'#b3fbffa8',1.6)
@@ -184,7 +179,7 @@ function exterior(n,fixed,lens){
  const reveal=go(n,135,229),z=fixed?1:1.32-.32*reveal
  camera(lens||{x:640,y:360,zoom:z,screenY:fixed?360:310+50*reveal},()=>{
  bay(n-135,.39)
- for(let i=0;i<63;i++){
+ for(let i=0;i<30;i++){
  const x=wrap(619+i*71-(n-135)*1.98,1450)-70
  const y=263+89*sin(i*12.77+(n-135)*.022)+cos(i*18)*41
  fade(go(n,135,194),()=>star(x,y,3+2*sin(n*.14+i),rim))
@@ -202,7 +197,7 @@ function exterior(n,fixed,lens){
  })
  }
  }
- vignette()
+ vignette(.16)
 }
 function render(t,fixed){
  const n=Math.round(t*30)

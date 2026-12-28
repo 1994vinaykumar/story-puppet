@@ -1,11 +1,17 @@
 ---
 name: story-puppet
-description: Create original narrated 2D explainer animations using reusable vector puppets, expressive pose changes, timed prop inserts and layered sets. Use for animation reference studies, HinduVerse story clips, short animatics, or building an episode shot by shot with frame-level checks.
+description: Create original narrated 2D explainer animations using reusable vector puppets, eye-led acting, restrained lighting, planted steps, timed prop inserts and layered sets. Use for animation reference studies, HinduVerse story clips, short animatics, or building an episode shot by shot with frame-level checks.
 ---
 
 # Story Puppet
 
 Deliver a playable film, editable scenes and a short record of what was checked. Use original drawings. Keep reference media, private voices and production credentials outside the skill.
+
+## Default direction for every new scene
+
+Start with [Refined simplicity](references/direction.md). Use Hatchling C as the visual reference. Keep the drawing easy to read at phone size and let the performance carry the detail. Use one clear light source, simple surfaces and a single contact shadow for each grounded subject. Reserve glows, particles and moving foreground elements for a specific story beat. Default to a steady camera. Preserve essential cultural details, costumes, silhouettes and props.
+
+Lead with the eyes, turn the head a few frames later and let the body and free hand follow. Stagger different characters’ reactions. Ease brows, lids and mouth shapes through the change. Keep held objects attached and support feet planted through effort, recoil and settling. Use scripts/motion.cjs across rigs, scripts/acting.cjs for the modern face and the worked example in the guide for new scenes. Work from the closest existing example and keep each role distinct.
 
 ## Run the examples
 
@@ -13,6 +19,9 @@ Use Node.js 22 or newer and FFmpeg with ffprobe and libx264. Run from this folde
 
 ```sh
 npm install
+npm test
+node scripts/hatch-sound.cjs hatch.wav
+npm run render -- hatch hatch.mp4 hatch.wav
 npm run render -- court court.mp4
 npm run render -- dice dice.mp4
 npm run render -- dog dog.mp4
@@ -20,7 +29,7 @@ npm run render -- mountain mountain.mp4
 npm run render -- dog narrated.mp4 my-voice.wav
 ```
 
-Each example above runs for 300 frames at 30 fps, 1920×1080. The first four render commands render silent video. The optional track is padded or trimmed to ten seconds with short edge fades. Cut the narration at a natural pause first. If a line needs more time, change the shot length and encoder duration together or split at a pause. Preserve voice speed and pitch. The bundled timing is specific to the demos.
+Each example above runs for 300 frames at 30 fps, 1920×1080. Hatchling includes stereo effects with the supplied WAV. Court, dice, dog and mountain render silently without a track. The optional track is padded or trimmed to ten seconds with short edge fades. Cut the narration at a natural pause first. If a line needs more time, change the shot length and encoder duration together or split at a pause. Preserve voice speed and pitch. The bundled timing is specific to the demos.
 
 ## Lift a shared prop
 
@@ -42,13 +51,13 @@ Use [Nightline](references/camera.md) for a reaction close-up, a reveal or an A/
 
 Use [the journey guide](references/journey.md) for editable text windows, book turns, split screens, rail travel, thought bubbles and map transitions. Prefer edits in scripts/journey.json for new content. Use the exposed layers for new staging. The window scene lasts 150 frames. Journey lasts 300 frames.
 
-## Stage a character entrance with v1.3
+## Stage a character entrance with The Missing Star
 
 Use scripts/signal.cjs for a ten-second three-shot sample. Run `python3 scripts/foley.py signal.wav` and `npm run render -- signal signal.mp4 signal.wav` for the version with effects. The character name and role live in badge(). Keep the label in screen coordinates while moving the room beneath it. Set each planted shoe in world coordinates, then solve its position relative to the moving hips. Rotate the torso around the hips for the stop. Use a continuous cubic sleeve with the cuff aligned to its final tangent. Attach the prop and fingers to the same hand point. Review frames 254–266 individually to catch wrist flips and prop collisions.
 
-The lock lands at frame 12. Cut to questioning at 36 and to the investigator at 153. Begin the card at 195 and the push at 230. The [motion ledger](references/signal-timing.csv) covers all 300 frames. This measures pixel changes, not visual identity.
+The lock lands at frame 12. Cut to questioning at 36 and to the investigator at 153. Begin the card at 195 and the push at 230. The historical [motion ledger](references/signal-timing.csv) covers all 300 frames. This measures pixel changes, not visual identity.
 
-## Use the v1.2.1 court rig for character scenes
+## Use the court rig for character scenes
 
 Start with scripts/court.cjs. Use whole-frame cues and draw only purposeful movement. Keep the set fixed through holds. Pin each shoe in world coordinates through its support interval, moving the other foot in an arc. Anchor props to the wrist, draw the object, then overlap fingers on its front edge. Give a landing a contact surface and one shadow. Define hair with a readable contour and a few directional highlights. Show fabric construction at collars, pleats, borders and fasteners. Keep these marks attached to the parent pose.
 
@@ -56,7 +65,7 @@ Draw each arm as a continuous curve from shoulder to grip using scripts/sleeve.c
 
 Lead a reaction with an eye shift before lifting the head. Pivot the spine at the seated pelvis. During a walk, advance the hips continuously between eased stops and alternate planted shoes. Delay wrists, jewellery or cloth behind the leading movement. Let fingers overlap carried props and check contact through the full gesture. The sealed decree is a visual metaphor for the reprieve.
 
-The court example uses a falling die on frames 0–35, a dimly lit council on 36–152 and a daylight arrival on 153–299. The camera pushes in over 230–259. Compare the two change traces in [the 300-frame ledger](references/court-timing.csv). The reference interval runs from 322.8 seconds inclusive to 332.8 exclusive. A matching cut frame indicates timing only. Percentage changes vary with artwork and resolution. Inspect hand and foot contacts separately at full size.
+The court example uses a falling die on frames 0–35, a dimly lit council on 36–152 and a daylight arrival on 153–299. The camera pushes in over 230–259. Compare the two change traces in [the historical 300-frame ledger](references/court-timing.csv). The reference interval runs from 322.8 seconds inclusive to 332.8 exclusive. A matching cut frame indicates timing only. Percentage changes vary with artwork and resolution. Inspect hand and foot contacts separately at full size.
 
 ## Direct the scene
 

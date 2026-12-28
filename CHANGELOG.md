@@ -1,5 +1,16 @@
 # Release history
 
+## v2.0.0 — Refined simplicity
+
+Hatchling C is now the default. The same direction applies to new stories and all eleven demos plus the locked-camera comparison.
+
+- Shared gaze, delayed reactions, eyelids, effort, hand pressure and planted steps in scripts/motion.cjs.
+- Independent facial controls for modern leads. Classic and court characters retain their costumes and facial proportions.
+- Quieter floor patterns, weather, light accents and particles. The foreground stays clear of the principal action.
+- New scene guide, catalogue, regression tests, fresh preview images and a separate MP4 collection.
+
+Existing render keys and audio arguments remain available. For an exact historical render use the corresponding earlier tag. The original comparison remains available under hatchling-abc-preview.
+
 ## v1.8.0 — Hatchling
 
 Adds a two-person greenhouse lift, blended grip anchors, a ballistic shell path, directional eyes and synthesized stereo effects. Tests check reach, grip stability, planted shoes, insert framing, head clearance and shell exit.

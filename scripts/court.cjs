@@ -1,3 +1,4 @@
+const {reaction,lids,pressure}=require('./motion.cjs')
 // A second chance. All times are integer exposure numbers at 30 fps.
 const {g,at,go,pi,sin,cos,path,box,oval,dot,line,sky,cloud}=require('./stage.cjs')
 const K='#2a2024',F='#ffd6ab',H='#2d2024',Y='#ffbf43',W='#fff4d7',R='#ae2944',T='#177779',B='#514080',U='#814541',G='#e19343'
@@ -9,7 +10,7 @@ function gem(x,y,r){o(x,y,r,Y);o(x,y,r*.62,R,K,1.4);o(x-r*.22,y-r*.23,r*.19,W,nu
 function windowArch(night){
  const shape='M-151 134V-27Q-151 -79 -96 -84Q-95 -111 -53 -118L0 -154L53 -118Q95 -111 96 -84Q151 -79 151 -27V134Z'
  p(shape,night?'#2c326c':'#85d5ee',K,22);p(shape,night?'#30346b':'#91d7ed','#ffcd78',18);p(shape,null,K)
- if(night){o(71,-51,21,W,null);o(80,-59,20,'#30346b',null);for(let i=0;i<15;i++)o(109*sin(i*57),-23-48*cos(i*43),1.6,W,null)}
+ if(night){o(71,-51,21,W,null);o(80,-59,20,'#30346b',null);for(let i=0;i<7;i++)o(109*sin(i*57),-23-48*cos(i*43),1.6,W,null)}
  else{cloud(69,16,.42);cloud(-82,-22,.34)}
  for(let i=-3;i<=3;i++)at(i*41,64+17*sin(5*i),0,.83,()=>{
  let f=night?'#797198':'#ebaa88'
@@ -19,7 +20,7 @@ function windowArch(night){
  for(let x of [-12,0,12])b(x-3,3,6,19,night?Y:'#656290',3,K,1)
  })
  b(-165,109,330,30,'#f8c486');b(-171,133,342,10,W)
- for(let i=-7;i<=7;i++)p('M'+i*21+' 113l7 11l-7 10l-7 -10Z',T,K,1)
+ for(let i=-6;i<=6;i+=2)p('M'+i*21+' 113l7 11l-7 10l-7 -10Z',T,K,1)
 }
 function hall(night){
  sky('#ffdfb3','#fff0c9')
@@ -30,7 +31,7 @@ function hall(night){
  for(let i=-5;i<=5;i++)l(640+i*121,534,640+i*187,724,'#7063a0',1.4)
  for(let y of [577,645])l(y===577?16:0,y,y===577?1264:1280,y,'#7063a0',1.3)
  b(79,33,1122,14,W);b(79,48,1122,12,Y)
- for(let x=96;x<1196;x+=32)p('M'+x+' 61q14 23 28 0',R,K,1.6)
+ for(let x=96;x<1196;x+=64)p('M'+x+' 61q14 23 28 0',R,K,1.6)
  at(736,209,0,1,()=>windowArch(night))
  for(let x of [124,1129]){b(x,77,39,448,'#ffedbf');b(x-7,62,53,31,Y);b(x-10,467,59,61,'#fcbc7b');b(x-14,518,67,16,W);l(x+10,97,x+10,457,'#eab77a',5)}
  b(186,157,187,375,U,5);b(196,168,167,364,night?'#563645':'#fff4ca')
@@ -43,7 +44,7 @@ function hall(night){
  b(957,390,143,40,W,16);b(1073,390,9,40,Y,4)
  at(1047,364,0,1,()=>lamp())
  e(692,613,365,66,'#cb544b');e(692,613,348,58,Y,null);e(692,613,337,53,'#fa9572',W,3)
- if(night){b(-5,-4,1290,730,'#27204986',0,null);p('M616 61H667L858 606H427Z','#ffe59920',null);e(643,605,214,40,'#ffe49640',null)}
+ if(night){b(-5,-4,1290,730,'#27204986',0,null);p('M616 61H667L858 606H427Z','#ffe59912',null);e(643,605,214,40,'#ffe49625',null)}
 }
 function lotus(x,y){at(x,y,0,1,()=>{pair(j=>mirror(j,()=>{p('M0 34Q-54 37 -64 -12Q-12 -11 0 34Z','#ffaba0');p('M0 34Q-45 18 -36 -37Q4 -11 0 34Z','#fa686a')}));p('M0 34Q-38 5 0 -49Q38 5 0 34Z',W)})}
 function lamp(){e(0,176,35,6,G);b(-5,-6,10,180,Y);o(0,44,11,Y);p('M-45 0H45Q0 54 -45 0Z',Y);for(let x of [-29,0,29])at(x,-1,0,1,()=>p('M0 0Q-14 -8 0 -30Q14 -6 0 0Z','#ffed88'))}
@@ -75,11 +76,12 @@ function face(x,y,z,a,role,mood,gaze,blink,speak,expression={}){
  }
  // Lead a change of attitude with the eyes, then the brows and jaw.
  const {down=0,wide=0,stress=0,soft=0,turn=0,drop=0}=expression
+ const brow=expression.brow||0
  const hurt=mood==='sad',angry=mood==='stern'
  at(turn,0,0,1,()=>{
  pair(j=>at(j*25,6,0,1,()=>{
  const angle=j*(hurt?.38*(1-soft):angry?-.36:stress*.28)
- at(0,-15-6*wide-3*stress+j*stress*2,angle,1,()=>s('M-11 1Q-1 -4 10 1',K,3.5))
+ at(0,-15-(j>0?4*brow:0)-6*wide-3*stress+j*stress*2,angle,1,()=>s('M-11 1Q-1 -4 10 1',K,3.5))
  const lid=1-Number(blink)
  if(lid<.18)s('M-9 0Q0 7 9 0',K,3)
  else at(gaze*5,down*5,0,1,()=>{
@@ -107,7 +109,7 @@ function face(x,y,z,a,role,mood,gaze,blink,speak,expression={}){
  })
 }
 function blinkAt(n,...centers){
- return Math.max(...centers.map(k=>1-go(Math.abs(n-k),.45,2.65)))
+ return lids(n,centers)
 }
 const {arm,sleeve,pose}=require('./sleeve.cjs')
 function robe(c,sash){
@@ -123,6 +125,7 @@ function robe(c,sash){
 function seated(x,y,n){
  const dark=n<153,look=go(n,166,176),lift=go(n,181,208),breath=go(n,241,259),ease=go(n,261,286)
  const recoil=go(n,47,55)-go(n,59,80),bow=go(n,104,132),nod=go(n,271,279)-go(n,279,294)
+ const rx=reaction(n,{cue:dark?41:166,effort:dark?recoil:0})
  const weight=dark?recoil*.1-.12*bow:.12*lift+.05*breath
  at(x,y,0,1.035,()=>{
  e(0,1,94,8,'#3b21374f',null)
@@ -150,8 +153,8 @@ function seated(x,y,n){
  sleeve(26,-155,34+20*rise,-112,28-2*rise,-87-6*rise,-14+14*rise,-87-49*rise,T,'palm')
  let gaze=dark?1-2*go(n,41,46)+2*go(n,71,75)-go(n,107,116):-look
  const surprise=dark?recoil:.49*(look-lift)+breath-ease
- face(-10+9*lift,-217-11*lift+10*bow+7*nod-4*recoil,.94,-.09+.13*lift+.12*recoil-.14*nod,'king','sad',gaze,blinkAt(n,67,123,169,225,276),6*surprise,
- {turn:4*gaze,down:dark?.8*bow-.6*recoil:1-1.42*look+.6*ease+.53*(go(n,242,252)-go(n,267,280)),wide:surprise,soft:ease,stress:dark?go(n,54,64)-go(n,115,125):0,drop:dark?go(n,49,108)*(1-go(n,125,142)):0})
+ face(-10+9*lift,-217+rx.pop+rx.tremor-11*lift+10*bow+7*nod-4*recoil,.94,-.09+.13*lift+.12*recoil-.14*nod,'king','sad',gaze,blinkAt(n,67,123,169,225,276),6*surprise,
+ {brow:rx.brow,turn:4*gaze,down:dark?.8*bow-.6*recoil:1-1.42*look+.6*ease+.53*(go(n,242,252)-go(n,267,280)),wide:surprise,soft:ease,stress:dark?go(n,54,64)-go(n,115,125):0,drop:dark?go(n,49,108)*(1-go(n,125,142)):0})
  }))
  b(53,-123,29,87,Y,13);gem(67,-108,8)
  })
@@ -237,12 +240,14 @@ function queen(n){
  b(-10,-48,21,76,W,5);b(-12,-49,25,9,'#efbb6d',4)
  b(-11,19,23,7,'#efbb6d',3)
  b(-11,-24,23,8,R,2);gem(1,-19,8)
+ g.scale(...pressure(stride(70,86)))
  for(let k=0;k<3;k++)b(-14,k*5-5,17,6,F,3,K,1.3)
  e(8,-5,5,8,F)
  })
+ const offer=reaction(t,{cue:83})
  const warm=stride(76,97),nod=stride(112,119)-stride(119,130)
- face(0,-253,.935,-.045*amount+.055*settle+.1*nod-.02*swing,'queen','calm',1,blinkAt(t,36,81,118),0,
- {turn:5,down:.44+.26*nod,stress:.85*(1-warm),soft:warm})
+ face(0,-253+.5*offer.pop,.935,-.045*amount+.055*settle+.1*nod-.02*swing,'queen','calm',1,blinkAt(t,36,81,118),0,
+ {brow:offer.brow,turn:5,down:.44+.26*nod+.7*offer.gaze-.6*stride(101,111),stress:.85*(1-warm),soft:warm})
  }))
  })
 }
@@ -278,7 +283,7 @@ module.exports=function court(t){
  b(491,534,298,15,Y,4)
  for(let i=-3;i<=3;i++)gem(640+i*37,560,8)
  let q=Math.min(n/12,1)
- e(640,507,72,10,'#13293970',null)
+ e(640,507,44+28*q,7+3*q,'#13293970',null)
  at(640,109+322*q*q-12*(go(n,12,15)-go(n,15,19)),.35*(q-1),1,()=>die(64))
  if(n>=12&&n<20)pair(j=>mirrorAt(j,n))
  }else if(n<153){

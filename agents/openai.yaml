@@ -1,4 +1,4 @@
 interface:
   display_name: "Story Puppet"
-  short_description: "Animate narrated stories with reusable vector puppets"
-  default_prompt: "Use $story-puppet to stage an original narrated sequence and check every frame."
+  short_description: "Animate simple vector puppets with expressive reactions"
+  default_prompt: "Use $story-puppet to stage a simply drawn original sequence with eye-led acting, restrained lighting and stable contacts. Check every frame."

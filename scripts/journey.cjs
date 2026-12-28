@@ -1,3 +1,4 @@
+const {portrait}=require('./acting.cjs')
 // From the page to the stars. Both clips share a continuous 450-frame timeline.
 const {K,W,Y,T,P,D,p,s,b,e,o,l,at,g,go,pi,cos,sin,grad,star,clip,text,plaque,caption,cover,pageTurn,thought,split}=require('./parts.cjs')
 const {jacket,face,faceAt,leg,sleeve,shoe}=require('./signal.cjs').cast
@@ -49,7 +50,7 @@ function reader(n,sitting,idea){
  for(let j of [-1,1])leg(14*j,-82,18*j,0,0,D,j)
  }
  const turn=go(n,13,38)-go(n,39,59)
- const nod=idea?go(n,155,173):0
+ const nod=sitting?go(n,162,178):0
  at(0,-75,.07*turn-.04*nod,1,()=>at(0,75,0,1,()=>{
  jacket('lead')
  const x=46+14*turn+3*nod,y=-143-20*turn
@@ -57,11 +58,12 @@ function reader(n,sitting,idea){
  cover(cfg.book,x,y,-.62+.19*turn,.231,false)
  sleeve('lead',-18,-179,-49,-143,-31,-114,x-42,y+12,true)
  at(x-31,y+9,-.5,1,()=>e(0,0,5,8,P,K,1.4))
- at(0,-245,.12*turn-.07*nod,1,()=>face('lead',[65,66,67,147,148].includes(n)?157:180,idea?'idea':'calm',idea?1:.25))
- if(idea){
- for(let j of [-1,1]){e(j*23+5,-235,9,13,K,null);o(j*23+2,-240,3,W,null)}
-
- }
+ const notice=idea?1:sitting?go(n,157,163):0
+ const surprise=sitting?go(n,166,177):Number(!!idea)
+ const state=portrait(n,{cue:sitting?157:10,blinks:[21,65,147,169],
+   look:.22+.35*turn+.68*notice,dy:3.8-1.4*turn-5*notice,
+   joy:.35*(1-notice),wow:surprise,curiosity:.4*turn})
+ at(0,-245+.64*state.pop,.12*turn-.09*nod,1,()=>face('lead',n,'calm',0,state))
  }))
 }
 function windowScene(t){
@@ -80,7 +82,7 @@ function carriage(n){
  b(-25,-22,1330,775,'#b7e1c8',0,null)
  b(-20,0,1320,118,'#fff2bd');b(-20,97,1320,13,'#ece2ad')
  b(-20,401,1320,105,'#e9b456')
- for(let i=0;i<60;i++)l(i*23,403,i*23,506,'#ba833c',1.3)
+ for(let i=0;i<30;i++)l(i*46,403,i*46,506,'#ba833c',1.3)
  for(let y=418;y<510;y+=21)l(0,y,1280,y,'#ba833c',1.3)
  b(-24,498,1332,64,'#e3aa42');b(-24,548,1332,44,'#3e8364')
  for(let x=0;x<1300;x+=57)l(x,555,x,588,'#235140',2.4)
@@ -108,7 +110,7 @@ function carriage(n){
  if(n>=156){
  let on=go(n,166,172)
  at(548,87,0,1,()=>{
- if(on>0){o(0,0,75,'#fff3a14d',null);for(let i=0;i<12;i++)at(0,0,i*pi/6,1,()=>l(0,47,0,47+22*on,'#fabc21',5))}
+ if(on>0){o(0,0,75,'#fff3a14d',null);for(let i=0;i<8;i++)at(0,0,i*pi/4,1,()=>l(0,47,0,47+22*on,'#fabc21',5))}
  p('M-17 34C-18 20 -38 12 -38 -12A38 38 0 0 1 38 -12C38 11 19 20 17 34Z',on>.45?'#ffdf68':'#efeeed')
  s('M-6 34L-10 7L0 16L10 7L6 34','#ca762f',2.5)
  b(-17,32,34,15,'#8f97a1',3);l(-16,40,16,40)
@@ -165,7 +167,7 @@ function office(n){
  })
  at(256,657,0,1,()=>{
  leg(-17,-80,-23,0,0,D,-1);leg(17,-80,23,0,0,D,1)
- jacket('tech');faceAt('tech',n,0,-245,0,-1)
+ jacket('tech');faceAt('tech',n,0,-245,.1*go(n,110,120),-1+1.7*go(n,106,112))
  const a=12*sin(n*.19)
  sleeve('tech',-19,-175,-61,-150,-90,-186,-47,-206+a*.2,true)
  sleeve('tech',18,-171,41,-149,46,-187,71,-155+a,true)
@@ -186,7 +188,7 @@ function atlas(n){
 function galaxy(n){
  const a=(n-245)*.002
  b(0,0,1280,720,grad(0,720,'#110e4b','#482897'),0,null)
- for(let i=0;i<315;i++)o((i*571)%1280,(i*379)%720,i%3===0?1.4:.8,'#eeeaffbf',null)
+ for(let i=0;i<122;i++)o((i*571)%1280,(i*379)%720,i%3===0?1.4:.8,'#eeeaffbf',null)
  at(640,360,-.24,1,()=>{
  g.scale(1,.62)
  for(let j=0;j<4;j++)for(let k=0;k<6;k++){
@@ -198,14 +200,14 @@ function galaxy(n){
  g.strokeStyle=['#6859ed44','#8171fa77','#a384f288','#c6a2fe88','#dbcdffb0','#efe6ffc4'][k]
  g.lineWidth=[196,149,100,61,30,9][k];g.stroke()
  }
- for(let i=0;i<250;i++){
+ for(let i=0;i<148;i++){
  let phi=i*.105+(i%4)*pi/2+a,r=25+(i%43)*15
  o(r*cos(phi),r*sin(phi),i%5+1,i%4?'#ffffffae':'#ff9c95',null)
  }
  })
  at(640,360,-.24,1,()=>{
  g.scale(1,.62)
- for(let i=0;i<95;i++){
+ for(let i=0;i<64;i++){
  const r=205+i*4.12,phi=(i%3)*pi*.66+i*.042+a
  const x=r*cos(phi),y=r*sin(phi),col=['#ff879e','#9ff6fc','#fff1bc'][i%3]
  o(x,y,9,col+'55',null);o(x,y,3+i%4,col,null)

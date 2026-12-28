@@ -1,4 +1,6 @@
-# Hatchling
+# Hatchling · Refined simplicity
+
+This is the C edition from the A/B/C preview. The shared motion helpers handle eyelids and finger pressure. Edit performance in scripts/acting.cjs for the gardeners and scripts/hatch.cjs for the chick, grip, light and camera.
 
 ![The lift, crack and first chirp](hatch.jpg)
 
