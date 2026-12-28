@@ -1,5 +1,9 @@
 # Release history
 
+## v1.8.0 — Hatchling
+
+Adds a two-person greenhouse lift, blended grip anchors, a ballistic shell path, directional eyes and synthesized stereo effects. Tests check reach, grip stability, planted shoes, insert framing, head clearance and shell exit.
+
 ## v1.7.0 — Star Relay
 
 A six-shot scene adds moving prop transfers, a tracked landing, timed light and stereo sound cues. Tests cover attachment, frame-to-frame travel and focus clearance.

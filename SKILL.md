@@ -22,6 +22,10 @@ npm run render -- dog narrated.mp4 my-voice.wav
 
 Each example above runs for 300 frames at 30 fps, 1920×1080. The first four render commands render silent video. The optional track is padded or trimmed to ten seconds with short edge fades. Cut the narration at a natural pause first. If a line needs more time, change the shot length and encoder duration together or split at a pause. Preserve voice speed and pitch. The bundled timing is specific to the demos.
 
+## Lift a shared prop
+
+Use [Hatchling](references/hatch.md) for a heavy lift, fixed contacts, a separating lid or synchronized chirps. Key the prop once, bind both wrists, keep shoes planted and check the moving silhouette against each head.
+
 ## Transfer a prop between moving characters
 
 Use [Star Relay](references/relay.md) for a throw, catch or magical transfer. Attach the prop to a local point on each actor, trace one shared path across cuts and time the reaction after contact. Test for slipping and inspect silhouettes at the widest pose.

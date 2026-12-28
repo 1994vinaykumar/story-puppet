@@ -1,12 +1,20 @@
 # Story Puppet
 
-A small 2D animation toolkit for narrated stories. Generate ten original demos and a fixed-camera comparison locally or add your own narration. The artwork is drawn directly in code. No image model, API credentials or downloaded character assets are needed.
+A small 2D animation toolkit for narrated stories. Generate eleven original demos and a fixed-camera comparison locally or add your own narration. The artwork is drawn directly in code. No image model, API credentials or downloaded character assets are needed.
 
 ![Story Puppet demo frames](references/preview.jpg)
 
 ![Court poses](references/court.jpg)
 
 Use the signal scene for character movement and the court scene for period costumes. See [release notes](CHANGELOG.md).
+
+## Hatchling · v1.8
+
+![Two gardeners lift a hatching egg](references/hatch.jpg)
+
+[Watch Hatchling](https://github.com/1994vinaykumar/story-puppet/releases/download/v1.8.0/Hatchling-v1.8.mp4) · [Download the skill ZIP](https://github.com/1994vinaykumar/story-puppet/releases/download/v1.8.0/story-puppet-v1.8.0.zip)
+
+[Render the ten-second greenhouse scene](references/hatch.md) or reuse its shared grips, shell flight and synchronized stereo cues.
 
 ## Star Relay · v1.7
 

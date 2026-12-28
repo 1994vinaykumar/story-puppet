@@ -118,10 +118,10 @@ const roles={
  scout:['#b94446',P,'#49302a',Y],chief:['#79533b','#e9ad82','#593628','#d88c46'],
  tech:['#465871',W,'#725b65','#68c7df'],pilot:['#a87348',P,'#542e26','#62517a'],
  lead:[D,'#ffe7cf','#77322d',T]}
-function face(role,n,mood,look){
+function face(role,n,mood,look,acting={}){
  const [coat,skin,hair,tie]=roles[role],lead=role==='lead',kid=role==='pilot',agent=role==='chief',guard=role==='scout'
  const blink=(...a)=>a.some(v=>Math.abs(n-v)<1.7)
- const closed=lead?blink(157,214,256):kid?blink(79,119,190,268):agent?blink(120):blink(15,100)
+ const closed=acting.closed??(lead?blink(157,214,256):kid?blink(79,119,190,268):agent?blink(120):blink(15,100))
  if(lead){p('M-65 16Q-88 -78 -1 -77Q84 -75 69 10L76 52Q54 60 31 43H-39Q-68 62 -80 46Z',hair)}
  both(j=>{e(j*62,9,10,13,skin);if(lead)o(j*65,22,5,T)})
  e(0,0,64,64,skin)
@@ -146,18 +146,23 @@ function face(role,n,mood,look){
  }
  }
  const worried=mood==='worry',smirk=lead&&n>=258,tense=kid&&n<153
- at(look*5,0,0,1,()=>{
+ at(look*5,acting.dy||0,0,1,()=>{
  both(j=>at(j*23,10,0,1,()=>{
  const half=guard||smirk
  at(0,-17-(smirk&&j>0?8:0),j*(worried?.36:agent?-.37:0),1,()=>s(smirk&&j<0||guard?'M-9 0H9':'M-10 1Q-2 -5 9 1',K,3))
  if(closed)s('M-9 0Q0 7 9 0',K,2.8)
- else{e(look*2,0,4.7,half?4:7,K,null);if(half)l(-10,-3,10,-3,K,3);else o(look*2-1.2,-2,1.3,W,null)}
+ else if(acting.focus){
+   const x=look*4,y=acting.dy*.55,h=acting.wide?12:9
+   e(0,0,10,h,W,K,1.4);e(x,y,5,h*.68,K,null);o(x-1.6,y-2,1.8,W,null)
+ }else{e(look*2,0,4.7,half?4:7,K,null);if(half)l(-10,-3,10,-3,K,3);else o(look*2-1.2,-2,1.3,W,null)}
  if(role==='tech')b(-17,-9,34,20,'#d6edfa6e',4,K,2)
  if(lead)e(8*j,11,7,2.5,'#f8ae93',null)
  if(kid)for(let i=0;i<3;i++)o(j*(6+i*5),12+i%2*3,1.25,'#9f6649',null)
  }))
  if(role==='tech')l(-6,10,6,10)
- if(mood==='idea')e(0,34,8,10,'#a03d49',K,2)
+ if(mood==='effort')p('M-13 36Q-10 26 0 29Q12 26 13 36Q0 34 -13 36Z',W,K,2)
+ else if(mood==='joy'){p('M-15 29Q0 34 15 29Q10 46 0 45Q-10 45 -15 29Z','#963b46',K,2);e(0,40,6,3,'#ff8983',null)}
+ else if(mood==='idea')e(0,34,8,10,'#a03d49',K,2)
  else if(agent)p('M-18 36Q-8 16 8 22Q17 24 17 40L-4 35Z',W)
  else if(tense)p('M-16 38Q-13 25 -7 30Q0 23 7 30Q14 26 16 38Q7 35 0 38Q-9 35 -16 38Z',W)
  else if(kid&&n>=269&&n<=292){g.font='bold 22px sans-serif';g.fillStyle=K;g.fillText('?',-70,-65);s('M-8 36Q0 28 8 36',K,3)}
@@ -182,10 +187,10 @@ function shoe(x,y,dir,r=0){
  l(-8,0,18,0,K,2.6);l(5,-9,10,-7,'#87695c',1.6)
  }))
 }
-function leg(x,y,u,v,h,color,side){
+function leg(x,y,u,v,h,color,side,rotation=.012*h){
  const knee=(x+u)/2+h*.46
  const d='M'+x+' '+y+'Q'+knee+' '+(y+v-12)/2+' '+u+' '+(v-9)
- s(d,K,17);s(d,color,13);shoe(u,v,side,.012*h)
+ s(d,K,17);s(d,color,13);shoe(u,v,side,rotation)
 }
 function sleeve(r,x,y,a,bx,c,d,h,k,grip){
  const [coat,skin]=roles[r]
