@@ -1,7 +1,8 @@
 const test=require('node:test')
 const assert=require('node:assert/strict')
 const {grip,toss}=require('./shared.cjs')
-const {actor,egg,shots,cap,chirps}=require('./hatch.cjs')
+for(const key of ['hatch','hatch-b','hatch-c'])test.describe(key,()=>{
+const {actor,egg,shots,cap,chirps}=require('./'+key+'.cjs')
 const distance=([x,y],[a,b])=>Math.hypot(x-a,y-b)
 test('free wrist, partial blend, scaled and rotated contact, arc endpoints',()=>{
  const wrist=w=>grip([30,20,Math.PI/2,2],[3,0],[0,0],w)
@@ -41,4 +42,5 @@ test('cap separates once, clears both heads and is outside the lens at removal',
    if(n>=183)assert.ok(centre[1]+144<shots[n].y-360/shots[n].zoom)
  }
  assert.ok(chirps.every(n=>n>=201&&n+5<300))
+})
 })

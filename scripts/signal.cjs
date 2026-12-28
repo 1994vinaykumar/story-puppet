@@ -145,6 +145,7 @@ function face(role,n,mood,look,acting={}){
  b(-56,-55,112,17,K,4);e(0,-36,83,10,'#996b45')
  }
  }
+ if(acting.paint){acting.paint();return}
  const worried=mood==='worry',smirk=lead&&n>=258,tense=kid&&n<153
  at(look*5,acting.dy||0,0,1,()=>{
  both(j=>at(j*23,10,0,1,()=>{

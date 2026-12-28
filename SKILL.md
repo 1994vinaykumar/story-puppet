@@ -5,6 +5,8 @@ description: Create original narrated 2D explainer animations using reusable vec
 
 # Story Puppet
 
+[Compare three Hatchling editions](references/comparison.md). Use hatch for A, hatch-b for B or hatch-c for C in this source tree.
+
 Deliver a playable film, editable scenes and a short record of what was checked. Use original drawings. Keep reference media, private voices and production credentials outside the skill.
 
 ## Run the examples

@@ -1,5 +1,7 @@
 # Story Puppet
 
+[Compare three Hatchling editions](references/comparison.md). Use hatch for A, hatch-b for B or hatch-c for C in this source tree.
+
 A small 2D animation toolkit for narrated stories. Generate eleven original demos and a fixed-camera comparison locally or add your own narration. The artwork is drawn directly in code. No image model, API credentials or downloaded character assets are needed.
 
 ![Story Puppet demo frames](references/preview.jpg)
