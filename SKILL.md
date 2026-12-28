@@ -22,6 +22,10 @@ npm run render -- dog narrated.mp4 my-voice.wav
 
 Each example above runs for 300 frames at 30 fps, 1920×1080. The first four render commands render silent video. The optional track is padded or trimmed to ten seconds with short edge fades. Cut the narration at a natural pause first. If a line needs more time, change the shot length and encoder duration together or split at a pause. Preserve voice speed and pitch. The bundled timing is specific to the demos.
 
+## Transfer a prop between moving characters
+
+Use [Star Relay](references/relay.md) for a throw, catch or magical transfer. Attach the prop to a local point on each actor, trace one shared path across cuts and time the reaction after contact. Test for slipping and inspect silhouettes at the widest pose.
+
 ## Direct an exchange
 
 Use [the reaction study](references/reaction.md) when a discovery changes a character. Plan the glance, its target and the response. Use scripts/coverage.cjs to check every frame for gaps, overlaps and cropped focal details before rendering. Keep the acting and soundtrack consistent when comparing framing.

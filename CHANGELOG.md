@@ -1,10 +1,14 @@
 # Release history
 
-## v1.6.0 — Reply preview (unreleased)
+## v1.7.0 — Star Relay
+
+A six-shot scene adds moving prop transfers, a tracked landing, timed light and stereo sound cues. Tests cover attachment, frame-to-frame travel and focus clearance.
+
+## v1.6.0 — Reply
 
 Adds reusable shot timing and focus checks, a moving eye close-up and a final reaction. Retains the earlier camera treatments.
 
-## v1.5.0 — Nightline preview (unreleased)
+## v1.5.0 — Nightline
 
 Adds camera and lighting helpers, a night train sequence, a fixed-camera comparison and a stereo sound generator.
 

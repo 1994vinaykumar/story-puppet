@@ -1,6 +1,6 @@
 # Story Puppet
 
-A small 2D animation toolkit for narrated stories. Generate nine original demos and a fixed-camera comparison locally or add your own narration. The artwork is drawn directly in code. No image model, API credentials or downloaded character assets are needed.
+A small 2D animation toolkit for narrated stories. Generate ten original demos and a fixed-camera comparison locally or add your own narration. The artwork is drawn directly in code. No image model, API credentials or downloaded character assets are needed.
 
 ![Story Puppet demo frames](references/preview.jpg)
 
@@ -8,11 +8,17 @@ A small 2D animation toolkit for narrated stories. Generate nine original demos 
 
 Use the signal scene for character movement and the court scene for period costumes. See [release notes](CHANGELOG.md).
 
-## Reply · v1.6 preview
+## Star Relay · v1.7
+
+![A glowing star travels from Mira’s hand to a passing whale](references/relay.jpg)
+
+[Watch the ten-second film](https://github.com/1994vinaykumar/story-puppet/releases/download/v1.7.0/Star-Relay-v1.7.mp4) or [adapt the moving handoff](references/relay.md) for your own actors.
+
+## Reply · v1.6
 
 [Render the five-shot edit](references/reaction.md) with an eye-tracking close-up, a reciprocal blink and a final reaction.
 
-## Nightline · v1.5 preview
+## Nightline · v1.5
 
 ![Mira on the night train](references/night.jpg)
 

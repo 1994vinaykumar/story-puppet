@@ -231,3 +231,4 @@ function reply(t){
  else exterior(n,true,lens)
 }
 module.exports.reply=reply
+Object.defineProperty(module.exports,"layers",{value:{bay,bridge,whale}})
