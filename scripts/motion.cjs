@@ -35,6 +35,6 @@ function stride(from,to,progress,steps=6){
    const point=moving?a+(b-a)*ramp(f,0,1):stop(i)
    return [from+(to-from)*point/steps,moving?24*Math.sin(Math.PI*f)**2:0]
  })
- return {x,feet}
+ return {x,feet,travel:{from,to,progress,steps}}
 }
 module.exports={ramp,beat,lids,reaction,pressure,stride}

@@ -19,7 +19,9 @@ function actor(n,j){
  const strain=go(n,18,41)-go(n,89,112)
  const recoil=go(n,163,173)-go(n,178,210)
  const lean=go(n,1,26)-.78*go(n,71,111)-.55*go(n,118,141)+.55*go(n,164,185)-.36*recoil+.12*go(n,201,236)
- const hip=[640+j*(251+11*strain+8*recoil),507+.49*(y-410)+15*strain-28*(1-go(n,0,23))]
+ const brace=go(n,25,35)-go(n,36,54)+.65*(go(n,65,75)-go(n,77,93))
+ const follow=go(n,83,105)-go(n,107,119)
+ const hip=[640+j*(251+11*strain+8*recoil-8*brace+8*follow),507+6*brace-4*follow+.49*(y-410)+15*strain-28*(1-go(n,0,23))]
  const tilt=-j*(.21*lean-.105*(go(n,32,53)-go(n,65,88))+.025*strain-.025*recoil)
  const body=[...hip,tilt,1.07]
  const act=performance(n,j)
@@ -38,9 +40,9 @@ function person(n,j){
  })
  const [ax,ay]=anchor(body,23*j,-91)
  const cheer=act.arm
- arm(ax,ay,x+j*(75+40*cheer),y-48,x+j*(47+61*cheer),y-6-105*cheer,coat,cheer>.32?'palm':'rest')
+ arm(ax,ay,x+j*(75+40*cheer),y-48,x+j*(47+61*cheer),y-6-105*cheer,coat,{open:Math.max(0,Math.min(1,cheer))})
  const sag=go(n,26,52)-go(n,77,110)
- arm(sx,sy,(sx+u)/2+j*(30-15*sag),(sy+v)/2+42-27*sag+3*act.tremor,u,v,coat,'grip')
+ arm(sx,sy,(sx+u)/2+j*(30-15*sag),(sy+v)/2+42-27*sag+3*act.tremor,u,v,coat,{hidden:true})
  at(...body,()=>{
    at(0,77,0,1,()=>jacket(role))
    b(-10,-113,20,25,j<0?'#ffe7cf':'#ffdfbd',6,K,2)

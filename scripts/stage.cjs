@@ -5,7 +5,7 @@ const ink='#30232c',gold='#ffbc36',light='#fff1a6',teal='#087977',red='#cf4144',
 const {sin,cos}=Math,cl=x=>Math.min(1,Math.max(0,x)),ease=x=>cl(x)**2*(3-2*cl(x)),go=(t,a,b)=>ease((t-a)/(b-a)),pop=x=>1+2.5*(cl(x)-1)**3+1.5*(cl(x)-1)**2
 const c=createCanvas(1920,1080),g=c.getContext('2d')
 g.scale(1.5,1.5);g.lineJoin=g.lineCap='round'
-function at(x,y,r,s,fn){g.save();g.translate(x,y);g.rotate(r);g.scale(s,s);fn();g.restore()}
+function at(x,y,r,s,fn){g.save();try{g.translate(x,y);g.rotate(r);g.scale(s,s);fn()}finally{g.restore()}}
 function paint(p,f,l=ink,w=3){if(f){g.fillStyle=f;g.fill(p)}if(l){g.strokeStyle=l;g.lineWidth=w;g.stroke(p)}}
 function path(d,...a){paint(new Path2D(d),...a)}
 function line(x,y,X,Y,col=ink,w=3){path('M'+x+' '+y+'L'+X+' '+Y,null,col,w)}
@@ -62,22 +62,34 @@ function person(x,y,s,t,o={}){
  const skin=o.kind==='krishna'?'#87cef4':o.skin||'#ffd09c',coat=o.coat||teal
  const effort=o.effort||0,acting=reaction(t*30,{cue:o.cue??35,delay:o.delay||0,effort,blinks:(o.blinks||[1.3,4.5,8.4]).map(k=>k*30)})
  let walk=o.walk||0,phase=o.phase??t*10,bob=-Math.abs(cos(phase))*7*walk+2*sin(t*3)
+ const live=o.motion!=='2.1',motion=require('./performance.cjs')
+ const p=live?motion.step(x,s,o,phase):null
+ if(p){p.direction??=o.stride?.travel?.to<o.stride?.travel?.from?-1:1;bob=p.drop*.66+1.5*sin(t*3)}
+ const rock=p?.lean??0
  at(x,y,0,s,()=>{
  oval(0,1,109,13,'#43314837',null)
- for(let j of [-1,1]){
+ // Paint the leg moving against the near arm last in either direction.
+ for(let j of p?[p.direction,-p.direction]:[-1,1]){
+ if(p){motion.classicLeg(j,p,skin,o.bare,bob);continue}
  let dx=j*(28+walk*sin(phase)*49),lift=Math.max(0,j*cos(phase))*25*walk
  if(o.stride){const [foot,h]=o.stride.feet[j>0?1:0];dx=j*18+(foot-x)/s;lift=h}
  line(j*21,-113,dx,-15-lift,ink,36);line(j*21,-113,dx,-15-lift,skin,29)
  oval(dx+5,-10-lift,26,11,o.bare?skin:hair)
  }
- at(0,bob,o.lean||0,1,()=>{
- path('M-50 -244 Q0 -267 50 -244L70 -81Q0 -57 -70 -81Z',coat)
- path('M-43 -238L52 -120L66 -83L41 -77L-54 -202Z',o.sash||gold,ink,2)
- path('M-65 -94Q0 -78 65 -94',null,light,6)
- path('M-59 -137Q0 -127 59 -137',null,ink,14);path('M-59 -137Q0 -127 59 -137',null,gold,9);jewel(0,-132,11)
- path('M-32 -241Q0 -161 32 -241',null,gold,8)
- for(let j of [-1,1]){
+ at(-109*rock,bob,(o.lean||0)+rock,1,()=>{
+ function drawArm(j){
  let [ex,ey,hx,hy]=(j<0?o.left:o.right)||[j*70,-172,j*77+walk*j*sin(phase)*23,-117]
+ if(live){
+  if(p&&!(j<0?o.left:o.right)){
+    const s=p.swing*j*p.direction
+    ex=j*(77-58*p.move)+38*s-19*p.direction*p.move;ey=-162-15*s*s
+    hx=j*(77-60*p.move)+86*s+5*p.lag*j*p.direction;hy=-108-31*s*s-14*s*p.direction
+  }
+  const sway=p?.turn??0
+  motion.classicArm(j,p,[j*(44-23*(p?.move??0))+8*j*sway,-220-j*6*sway],
+    [ex+2*acting.tremor,ey],[hx,hy],coat,skin,effort,o)
+  return
+ }
  ex+=2*acting.tremor
  const arm='M'+j*44+' -220Q'+ex+' '+ey+' '+hx+' '+hy
  for(let [col,w] of [[ink,32],[skin,25]])path(arm,null,col,w)
@@ -85,7 +97,16 @@ function person(x,y,s,t,o={}){
  line(j*44,-220,endX,endY,ink,41);line(j*44,-220,endX,endY,coat,34)
  at(hx*.82+ex*.18,hy*.82+ey*.18,Math.atan2(hy-ey,hx-ex),1,()=>box(-5,-15,10,30,gold,4,ink,2));at(hx,hy,0,1,()=>{g.scale(...pressure(effort));dot(0,0,17,skin)})
  }
- at(0,-324+acting.pop+acting.tremor,(o.tilt||0)+.06*acting.settle,1,()=>face(t,{...o,skin,acting,effort}))
+ if(p)drawArm(-p.direction)
+ path('M-50 -244 Q0 -267 50 -244L70 -81Q0 -57 -70 -81Z',coat)
+ path('M-43 -238L52 -120L66 -83L41 -77L-54 -202Z',o.sash||gold,ink,2)
+ path('M-65 -94Q0 -78 65 -94',null,light,6)
+ path('M-59 -137Q0 -127 59 -137',null,ink,14);path('M-59 -137Q0 -127 59 -137',null,gold,9);jewel(0,-132,11)
+ path('M-32 -241Q0 -161 32 -241',null,gold,8)
+ if(!p)drawArm(-1)
+ if(!p||p.direction===1)drawArm(1)
+ else drawArm(-1)
+ at(0,-324+acting.pop+acting.tremor,(o.tilt||0)+.06*acting.settle+(p?.nod??0)-.52*rock,1,()=>face(t,{...o,skin,acting,effort}))
  })
  })
 }

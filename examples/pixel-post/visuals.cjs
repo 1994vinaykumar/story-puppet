@@ -46,12 +46,20 @@ function presenter(x,y,z,n,emotion){
    dy:1-2*turn.gaze,joy:.55+.43*go(n,138,180),wow:emotion==='wonder'?.72*sin(Math.PI*go(n,24,150)):0,blinks:[46,141]})
  at(x,y,0,z,()=>{
   e(0,2,62,7,'#23385035',null)
-  for(const j of [-1,1])leg(15*j,-84,22*j,0,0,ink,j)
+  const accent=require('../../scripts/balance.cjs').accent
+  const cue=accent(n,16),second=accent(n,98,.55)
+  const settle=1-go(n,151,178),nod=second.nod*1.5
+  const rise=cue.lift+second.lift+1.2*sin(n*.105)
+  const lean=settle*(cue.lean+second.lean*.53)
+  for(const j of [-1,1])leg(15*j+cue.hip*settle,-84+rise,22*j,0,0,ink,j)
   const show=turn.gesture-.74*go(n,150,177)
-  sleeve('lead',-21,-170,-46,-164,-56,-116,-39,-98)
-  sleeve('lead',21,-170,46,-106,55,-116,67+37*show,-95-77*show)
-  jacket('lead')
-  at(0,-247+act.pop*.69,.12*turn.head-.08*go(n,175,199),1,()=>face('lead',n,'calm',0,act))
+  at(cue.hip*settle,-83+rise,lean,1,()=>at(0,83,0,1,()=>{
+   sleeve('lead',-21,-170,-46,-164,-56,-116,-39-11*cue.trail*settle,-98-13*second.trail*settle)
+   jacket('lead')
+   const hand=[67+37*show+8*second.arm*settle,-95-77*show-6*second.lift]
+   require('../../scripts/performance.cjs').modernArm([21,-170],[45,-113],hand,ink,'#ffe7cf',{open:show})
+   at(0,-247+act.pop*.69,.12*turn.head-.08*go(n,175,199)-lean*.62+nod,1,()=>face('lead',n,'calm',0,act))
+  }))
  })
 }
 function host(q){

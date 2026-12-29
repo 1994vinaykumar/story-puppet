@@ -1,5 +1,5 @@
 // The renderer and catalogue tests share this list. Each scene accepts seconds.
-module.exports={
+module.exports={fetch:require('./park.cjs'),
  'pixel-post':require('../examples/pixel-post/episode.cjs'),
  ...require('./scenes.cjs'),
  court:require('./court.cjs'),

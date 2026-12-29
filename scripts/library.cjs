@@ -76,7 +76,7 @@ cast('../examples/pixel-post/station',[['keeper','Leo the keeper','lighthouse op
 set('../examples/pixel-post/station',[['station','Lighthouse station','sea ocean technology window coast',[35]]])
 prop('../examples/pixel-post/visuals',[['matrix','Pixel display','technology compression data grid bits checkerboard',['checker',415,135,450,188,'bits']],['lampPixel','Pixel lamp','binary technology diagram',[640,360,205,'1',false,true],null,'lamp']])
 for(const [id,n,tags] of [
- ['pixel-post',139,'technology explainer data compression lighthouse binary coding'],
+ ['fetch',172,'dog running leap catch ball movement'],['pixel-post',139,'technology explainer data compression lighthouse binary coding'],
  ['dice',201,'crown loss return'],['dog',267,'animal chariot journey'],['mountain',80,'rain lift mythology'],['court',265,'royal decree entrance'],['signal',272,'scanner mystery technology'],
  ['window',41,'reader book daylight'],['journey',190,'subway space map'],['nightline',190,'train whale moving'],['locked',190,'train whale fixed'],['reply',112,'reaction blink'],['relay',83,'star handoff'],['hatch',281,'chick egg lift greenhouse']
 ])add('Scenes','catalog',[[id,id[0].toUpperCase()+id.slice(1),tags,[n/30]]])
@@ -98,8 +98,23 @@ tool('camera',[['light','radial illumination','hatch',160]])
 tool('relay',[['hand','offer palm attachment point','relay',84],['socket','whale receiving position','relay',144],['spark','star transfer position','relay',107]])
 tool('hatch',[['egg','load transform','hatch',54],['cap','shell trajectory','hatch',170],['actor','shared grip pose','hatch',280]])
 
+add('Movement','performance',[
+ ['walk','Walk and settle','actor modern stride heel feet planted arms weight',['lead',339,914,650,1.61,.41,7,{n:24}],null,'walk'],
+ ['greeting','Wave from the shoulder','arm wave hand wrist',['pilot',590,590,654,1.68,0,2,{n:34,wave:1}],null,'walk']])
+add('Movement','companion',[
+ ['leap','Crouch and land','jump dog paws spring stretch',[610,643,1.48,1,{dir:1,jump:.52,height:135}],null,'puppy'],
+ ['trot','Puppy on the move','dog run planted paw animal',[311,608,1.67,1,{dir:1,walk:{distance:624,progress:.48,steps:7}}],null,'puppy']])
+tool('balance',[
+ ['travel','stance hips walk support','fetch',24],
+ ['accent','eyes glance acting cue anticipation settle','signal',261],
+ ['spring','takeoff jump arc compression','fetch',169],
+ ['flight','throw catch contact gravity','fetch',151]])
+tool('performance',[['present','presenter talking gesture explain palm settle','pixel-post',98],['throwPose','hand wind up release follow through','fetch',127]])
+tool('companion',[['pupPose','mouth crown contact head','fetch',175]])
+
 // Standalone cues are commands, never executed by discovery or thumbnail generation.
 for(const [id,name,file,command,scene,n,tags] of [
+ ['fetchSound','On the shore','fetch-sound.cjs','node scripts/fetch-sound.cjs fetch.wav','fetch',172,'stereo dog bark steps ball music'],
  ['hatchSound','Shell, effort and chirps','hatch-sound.cjs','node scripts/hatch-sound.cjs hatch.wav','hatch',219,'stereo greenhouse chick'],
  ['relaySound','Star handoff','night_sound.py','python3 scripts/night_sound.py relay.wav relay','relay',145,'stereo magic'],
  ['trainSound','Night encounter','night_sound.py','python3 scripts/night_sound.py night.wav','nightline',181,'nightline locked reply whale train stereo'],
@@ -135,6 +150,7 @@ function search(query='',group=''){
 }
 function example(id){
  const e=get(id)
+ if(id==='present')return resolve('walk')('pilot',550,550,654,1.68,0,2,resolve('present')(25,1,32))
  if(e.group==='Tools'||e.command)return resolve(e.frame[0])(e.frame[1]/30)
  const {at}=require('./stage.cjs')
  const args=e.args.map(x=>x==='$star'?()=>resolve('star')(0,0,58,'#ffaa25'):x==='$library'?resolve('library'):x==='$garden'?()=>resolve('garden')(10):x)
@@ -145,6 +161,7 @@ function snippet(id){
  if(e.command)return e.command
  const name=id.replace(/-([a-z])/g,(_,c)=>c.toUpperCase())
  const load="const "+name+" = require('./library.cjs').resolve('"+id+"')"
+ if(id==='present')return load+"\nconst walk = require('./library.cjs').resolve('walk')\nwalk('pilot', 550, 550, 654, 1.68, 0, 2, present(25, 1, 32))"
  if(e.group==='Tools')return load+'\n// '+resolve(id).toString().split('\n')[0].split('=>')[0].slice(0,116)
  if(e.args.some(x=>typeof x==='string'&&x.startsWith('$')))return "require('./library.cjs').example('"+id+"')"
  const call=name+'('+e.args.map(x=>JSON.stringify(x)).join(', ')+')'

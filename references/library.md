@@ -1,5 +1,7 @@
 # Building episodes with the library
 
+For acting, try the Movement cards in the offline catalogue. Search for `present` to preview a presenter following a cue. Read [the movement guide](movement.md) before adapting a walk, handoff or jump.
+
 Start from the story's needs. Mark each shot as an existing setup, a variation or a new drawing. Write down the characters, place, action, point of attention and any object that changes hands. Search before drawing.
 
 Open Catalogue.html offline or run the following commands from the skill folder.

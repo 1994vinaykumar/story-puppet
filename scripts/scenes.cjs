@@ -82,7 +82,8 @@ function cart(x,y,s,t,r){
  box(-278,-413,556,23,gold,9);jewel(0,-503,20)
  })
 }
-function pup(x,y,s,t){
+function pup(x,y,s,t,o={}){
+ if(o.motion!=='2.1')return require('./companion.cjs').puppy(x,y,s,t,o)
  const rx=reaction(t*30,{cue:241,blinks:[245,280]})
  let nod=go(t,8.16,8.56)-.52*go(t,9.19,9.5)
  at(x,y,0,s,()=>{

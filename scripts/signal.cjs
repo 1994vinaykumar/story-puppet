@@ -189,15 +189,11 @@ function shoe(x,y,dir,r=0){
  }))
 }
 function leg(x,y,u,v,h,color,side,rotation=.012*h){
- const knee=(x+u)/2+h*.46
- const d='M'+x+' '+y+'Q'+knee+' '+(y+v-12)/2+' '+u+' '+(v-9)
- s(d,K,17);s(d,color,13);shoe(u,v,side,rotation)
+ require('./performance.cjs').modernLeg(x,y,u,v,h,color,side,rotation,shoe)
 }
 function sleeve(r,x,y,a,bx,c,d,h,k,grip){
  const [coat,skin]=roles[r]
- const curve='M'+[x,y].join(' ')+'C'+[a,bx,c,d,h,k].join(' ')
- s(curve,K,18);s(curve,coat,14)
- at(h,k,Math.atan2(k-d,h-c),1,()=>{b(-14,-8,5,16,r==='scout'?Y:W,1,K,1.6);e(0,0,grip?10:9,7.6,skin,K,1.9);if(!grip)e(0,-6,4,3,skin,K,1.3)})
+ require('./performance.cjs').modernArm([x,y],[(a+c)/2,(bx+d)/2],[h,k],coat,skin,{grip:+!!grip,band:r==='scout'?Y:W})
 }
 function authority(r,x,y,n,j){
  const guard=r==='scout'
@@ -229,10 +225,11 @@ function faceAt(r,n,x,y,a,look){
  const rx=reaction(n,{cue,delay:pilot?3:0,effort:pilot&&!late?beat(n,45,56,115,141):0})
  if(pilot||lead){
    const {portrait}=require('./acting.cjs')
+   const study=lead?go(n,226,231)-go(n,251,262):0
    const worry=pilot&&!late?beat(n,43,56,116,144):0
    const state=portrait(n,{cue,delay:pilot?3:0,blinks:pilot?[78,118,187,263]:[161,211,252],
      side:pilot?1:-1,freckles:pilot,look:pilot?(late?-.88:.85-1.7*rx.gaze+1.62*go(n,71,78)):look+.49*rx.gaze,
-     dy:lead?3*beat(n,247,252,265,276):late?1+2*rx.gaze:2*worry,
+     dy:lead?4.4*study+2.1*beat(n,247,252,265,276):late?1+2*rx.gaze:2*worry,
      strain:worry*.88,wow:pilot&&late?.8*rx.gesture:0,joy:lead?.75*go(n,266,281):0,curiosity:.39})
    at(x,y+.7*rx.pop+rx.tremor,a+.09*rx.head,1,()=>{
      face(r,n,'calm',look,state)
@@ -302,6 +299,9 @@ function investigator(n){
  const lean=pose(t,[[0,0],[48,0],[55,.065],[61,.21],[66,.18],[75,0]])[0]
  const phase=(t-15)*pi/9
  const shift=sin(phase)*w
+ const act=require('./balance.cjs').accent(n,246,1.14)
+ const inspect=go(n,230,244)-go(n,245,257)
+ const core=act.lean+.052*w+.022*shift+.068*inspect
  at(x,y,0,z,()=>{
  e(0,0,51,6,'#29183f44',null)
  both(j=>{
@@ -309,11 +309,11 @@ function investigator(n){
  const [u,v]=pose(t,feet)
  const lift=(a,b)=>sin(pi*go(t,a,b))
  const h=19*(j>0?lift(10,19)+lift(28,37)+.5*lift(46,52):lift(19,28)+lift(37,46))
- leg(12*j,-88,(u-x)/z,(v-y)/z-h,h,D,j>0||t>14&&t<44?1:-1)
+ leg(12*j+act.hip,-88+act.lift,(u-x)/z,(v-y)/z-h,h,D,j>0||t>14&&t<44?1:-1)
  })
- at(0,-5*w*Math.abs(cos(phase)),lean,1,()=>{
+ at(-4*w+act.hip-83*core,4.5*w*cos(phase*2-.65)+act.lift,lean+core,1,()=>{
  jacket(r)
- sleeve(r,-18,-184,-38,-155,-41+shift*16,-119,-45+shift*21+35*go(t,45,51)*(1-go(t,66,77)),-87-13*w)
+ sleeve(r,-18,-184,-38,-155,-41+shift*16,-119,-45+shift*21-17*act.trail+35*go(t,45,51)*(1-go(t,66,77)),-87-13*w)
  const [a,bx,c,d,h,k,rot]=pose(n,[
  [153,37,-163,44,-125,41,-91,.19],
  [200,36,-162,56,-124,47,-90,.24],
@@ -329,7 +329,7 @@ function investigator(n){
  [266,47,-125,75,-117,111,-160,.07],
  [271,42,-121,77,-132,101,-146,0],
  [278,42,-122,77,-133,102,-147,0]])
- const hx=h-17*shift,hy=k-9*w
+ const hx=h-17*shift+6*inspect,hy=k-9*w-9*inspect
  if(n>265)for(let j=0;j<2;j++){
  let f=(n-266-j*9)/32
  if(f>=0&&f<=1)o(hx+13,hy-12,13+f*125,'#ffffff00','rgba(220,63,63,'+(.62*(1-f))+')',2.6)
@@ -343,7 +343,7 @@ function investigator(n){
  g.scale(...require('./motion.cjs').pressure(go(n,252,263)))
  p('M-8 -3Q-3 -10 2 -7Q10 -7 9 1Q8 8 -1 8Q-11 8 -8 -3Z',roles.lead[1],K,1.7)
  })
- faceAt(r,n,0,-251,-.36*lean,.42)
+ faceAt(r,n,0,-251,-.36*lean-.55*core+act.nod+.16*inspect,.42)
  })
  })
 }

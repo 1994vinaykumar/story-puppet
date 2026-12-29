@@ -1,25 +1,9 @@
-// Each pose is a shoulder, two curve handles and a grip. There is no elbow joint.
+// The curve guides define a single bent sleeve and a fixed grip.
 const {g,at,path,oval,box}=require('./stage.cjs')
 const ink='#2a2024',skin='#ffd6ab',trim='#ffc55a'
 function sleeve(x,y,ax,ay,bx,by,hx,hy,color,hand='rest'){
- const theta=Math.atan2(hy-by,hx-bx)
- const curve='M'+x+' '+y+'C'+[ax,ay,bx,by,hx,hy].join(' ')
- // One outline from the shoulder to the hand. No cap inside the bend.
- path(curve,null,ink,17.5)
- path(curve,null,color,13.6)
- at(hx,hy,theta,1,()=>{
-   box(-15,-8.6,5,17.2,trim,1.2,ink,1.45)
-   if(hand==='point'){
-    path('M-9 -6Q-2 -12 5 -8L22 -7Q27 -4 22 -1L10 -1Q10 9 0 8L-9 6Z',skin,ink,1.9)
-    path('M9 -1L3 -1',null,ink,1.4)
-   }else if(hand==='rest'){
-    path('M-9 -6Q-5 -10 2 -9C12 -9 14 3 7 7Q2 11 -9 6Z',skin,ink,1.9)
-    path('M-4 -7Q1 -3 3 -6',null,ink,1.4)
-   }else if(hand==='palm'){
-    path('M-9 -6Q1 -16 4 -11L2 -6Q15 -9 14 -3Q14 7 2 8L-9 6Z',skin,ink,1.9)
-    path('M5 -2L13 -4M6 2L12 0',null,ink,1.25)
-   }else oval(0,0,11,8.8,skin,ink,1.9)
- })
+ const opts=typeof hand==='object'?hand:{point:hand==='point',open:hand==='palm'?1:0,grip:hand==='grip'?1:0}
+ require('./performance.cjs').modernArm([x,y],[(ax+bx)/2,(ay+by)/2],[hx,hy],color,skin,{...opts,band:trim})
 }
 // Simpler poses share the same curved silhouette. The guide controls the bow.
 function arm(x,y,gx,gy,hx,hy,color,hand){

@@ -200,12 +200,12 @@ function queen(n){
  e(0,10*amount,60,6,'#49254044',null)
  for(let [foot,h] of [[left,L],[right,Rstep]]){
  const u=(foot-x)/size,v=(533+88*go(foot,279,498)-y)/size
- const ankle=v-9-19*h,knee=u*.61+13*h
+ const ankle=v-9-21*h,knee=u*.56+22*h
  e(u,v,15,3,'#31142f33',null)
  for(let [col,w] of [[K,19],[F,15]]){l(u*.25,-87,knee,-46,col,w);l(knee,-46,u,ankle,col,w)}
- at(u,ankle,h*.25,1,()=>{e(3,2,15,7,F);l(-8,-6,7,-6,Y,3)})
+ at(u,ankle,-.34*h*Math.tanh(u/19),1,()=>{e(3,2,15,7,F);l(-8,-6,7,-6,Y,3)})
  }
- at(0,-104-4*(L+Rstep)+3*lean,.028*swing+.045*amount+.073*lean,1,()=>at(0,104,0,1,()=>{
+ at(0,-103-7*(L+Rstep)+3*lean+1.8*amount*cos(phase*2-.7),.048*swing+.045*amount+.073*lean,1,()=>at(0,104,0,1,()=>{
  at(-45,-196,.09*amount+.067*amount*cos(phase-.69),1,()=>at(45,196,0,1,()=>{
  p('M-56 -263Q-78 -233 -70 -89L-100 -40Q-71 -11 -19 -42L18 -169Z',R)
  s('M-61 -164Q-54 -73 -89 -41',Y,5)

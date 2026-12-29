@@ -3,7 +3,7 @@ name: story-puppet
 description: Create original narrated 2D explainer animations using reusable vector puppets, eye-led acting, restrained lighting, planted steps, timed prop inserts and layered sets. Use for technology explainers, character stories, mythology, animation studies, short animatics, or building an episode shot by shot with frame-level checks.
 ---
 
-# Story Puppet
+# Story Puppet 2.2
 
 Deliver a playable film, editable scenes and a short record of what was checked. Use original drawings. Keep reference media, private voices and production credentials outside the skill.
 
@@ -12,6 +12,14 @@ Deliver a playable film, editable scenes and a short record of what was checked.
 Follow [the library guide](references/library.md). Search with node scripts/library.cjs and a few words describing the action or setting. Inspect a matching ID with --show or --code. Use Catalogue.html for visual selection. Keep a short shot list of existing components and new drawings. Reuse character identities, motion and camera setups while varying the performance. Make new assets searchable after review.
 
 Use [Pixel Post](examples/pixel-post/README.md) for a worked three-minute episode. For longer projects, separate timed shot plans from the drawings. Match shots to approved narration. Confirm technical diagrams with a worked example and preserve relevant story and cultural details. Keep all channel-specific production material separate.
+
+## Direct the whole body
+
+Use the [movement guide](references/movement.md) whenever a character enters, explains, reacts, reaches or makes contact. Mark what the character notices, which foot carries the weight and the exact frame of the action. Let the gaze lead, the chest turn, the elbow travel and the wrist settle last. Vary the range and timing for the character. Allow quiet holds. Avoid constant bobbing and identical loops on every line.
+
+Use the walking rig even for a stationary presentation so the feet stay on their marks. Try `node scripts/library.cjs --code present` for a complete gesture. Keep a carried object in the grip until release. At each transfer, match the outgoing and incoming positions on the same frame. Review the opposite arm swing, lifted heel, landing, wrist, fingers and gaze in motion and on adjacent frames. Apply the same checks to custom drawings.
+
+After setup, run `node scripts/render.cjs fetch fetch.mp4` to study the seven-shot *Fetch* example with stereo sound. It lasts 11 seconds at 30 fps. Build new performances around their own story and timing.
 
 ## Default direction for every new scene
 

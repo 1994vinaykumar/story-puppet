@@ -1,6 +1,14 @@
 # Release history
 
-## v2.1.0 — Local preview
+## v2.2.0 — Whole-body movement
+
+- Classic and modern walks shift weight, bend the knees, roll the shoes and swing the free arm against the near leg. The court entrance, shared egg lift, investigator and Pixel Post presenter use the new movement.
+- Hands stay with the forearm and hold points. A presenting cue leads with the gaze, opens the hand and returns to rest. The dog has diagonal footfalls, a jump and moving mouth and crown targets.
+- [Fetch](references/movement.md) runs for eleven seconds with original stereo sound. [The comparison](https://github.com/1994vinaykumar/story-puppet/releases/download/v2.2.0/Motion-Comparison.mp4) places the 2.1 development build on the left.
+- The standalone catalogue has 160 entries, seven motion previews and six sound recipes. The release includes the 2.1 library and Pixel Post experiment.
+- Existing render keys and optional audio arguments continue to work. Rerendered scenes use the updated drawing by default. Use an earlier checkout for a frame-identical older film.
+
+## v2.1.0 — Development preview
 
 - Search an offline visual catalogue or query individual assets from the terminal.
 - Reuse the original modules with stable IDs and assemble timed scenes with compact cue sheets.

@@ -1,13 +1,14 @@
 {
   "name": "story-puppet",
   "private": true,
-  "version": "2.1.0",
+  "version": "2.2.0",
   "scripts": {
     "render": "node scripts/render.cjs",
     "test": "node --test scripts/*.test.cjs",
     "search": "node scripts/library.cjs",
     "catalogue": "node scripts/shelf.cjs",
-    "pilot": "node examples/pixel-post/pilot.cjs"
+    "pilot": "node examples/pixel-post/pilot.cjs",
+    "fetch-sound": "node scripts/fetch-sound.cjs"
   },
   "dependencies": {
     "@napi-rs/canvas": "1.2.1"

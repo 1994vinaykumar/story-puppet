@@ -1,4 +1,4 @@
 interface:
   display_name: "Story Puppet"
   short_description: "Animate simple vector puppets with expressive reactions"
-  default_prompt: "Use $story-puppet to search the asset library first, then stage a simply drawn original sequence with eye-led acting, restrained lighting and stable contacts. Check every frame."
+  default_prompt: "Use $story-puppet to search the asset library first, then stage a simply drawn original sequence with eye-led acting, shifting weight, restrained lighting and stable contacts. Check every frame."

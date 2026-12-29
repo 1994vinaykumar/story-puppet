@@ -8,15 +8,27 @@ main{max-width:1660px;margin:auto;padding:34px 5vw 50px}h1{font:600 clamp(34px,5
 nav{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}input,button{font:inherit;color:inherit;cursor:pointer;border:1px solid #ccd6d3;border-radius:9px;background:white;padding:10px 15px}input{width:100%;padding:16px;cursor:text}button:hover{border-color:#178474}button[aria-pressed=true],.copy{color:white;background:#106c60}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:20px;margin-top:14px}
 .card{padding:0;text-align:left;overflow:hidden;border-radius:14px;box-shadow:0 3px 0 #17354a0c}.card:hover{transform:translateY(-2px)}img{display:block;width:100%;aspect-ratio:16/9}.card div{padding:13px 16px 16px}.card b{display:block;font-size:18px;overflow-wrap:anywhere}small{color:#14685f;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;font-size:11px}code,pre{font:13px/1.6 monospace}code{color:#596875}
 dialog{color:inherit;max-width:min(570px,92vw);width:100%;border:0;padding:22px;border-radius:20px}dialog::backdrop{background:#092233bc}dialog img{border-radius:10px;margin:14px 0}dialog h2{margin:7px 0}dialog p{margin:7px 0}pre{background:#eef4f1;white-space:pre-wrap;word-break:break-word;padding:14px;border-radius:10px}#close{float:right}#count{font-size:14px}#status{margin-left:10px}</style>
-<header><i>✦</i><b>Story Puppet</b><span>2.1 / LOCAL</span></header>
-<main><h1>Asset library</h1><p>Choose a drawing, scene or motion tool. Open a card for the source and a reusable example.</p>
+<header><i>✦</i><b>Story Puppet</b><span>2.2 / LIBRARY</span></header>
+<main><h1>Asset library</h1><p>Choose a drawing, scene or motion tool. Open a card to copy its example. Select Movement to preview the animation.</p>
 <input type="search" id="q" aria-label="Search library" placeholder="Try train, reaction, grip, space or mythology">
 <nav id="nav"></nav><div id="count" role="status"></div><section id="grid"></section></main>
-<dialog id="detail"><button id="close">Close</button><small id="type"></small><h2 id="title"></h2><img id="hero" alt=""><code id="source"></code><p id="info"></p><pre id="snippet"></pre><button class="copy">Copy code</button><span id="status" role="status"></span></dialog>
+<dialog id="detail"><button id="close">Close</button><small id="type"></small><h2 id="title"></h2><img id="hero" alt=""><button id="play" hidden>Play preview</button><code id="source"></code><p id="info"></p><pre id="snippet"></pre><button class="copy">Copy code</button><span id="status" role="status"></span></dialog>
 <script>
 const data=/*DATA*/,el=id=>document.getElementById(id)
-let group='All'
+let group='All',timer,active
+function pause(){
+ clearInterval(timer);timer=undefined
+ el('play').textContent='Play preview'
+}
+el('play').onclick=()=>{
+ if(timer){pause();return}
+ let i=0
+ el('play').textContent='Pause'
+ timer=setInterval(()=>{el('hero').src=active.motion[i++%active.motion.length]},100)
+}
+el('detail').onclose=pause
 function show(row){
+ pause();active=row;el('play').hidden=!row.motion.length
  el('type').textContent=row.group;el('title').textContent=row.name;el('hero').src=row.image
  el('source').textContent=(row.file.startsWith('../')?row.file.slice(3):'scripts/'+row.file)+(row.command?'':'.cjs  /  '+row.member)
  el('info').textContent=row.command?'Run in the skill folder with a fresh output path. '+row.tags:row.group==='Tools'?'Shown in context • '+row.frame[0]+' at frame '+row.frame[1]+' • '+row.tags:'Use inside scripts/ on the 1280 × 720 stage. '+(row.frame?'Preview is reframed. ':'')+row.tags
