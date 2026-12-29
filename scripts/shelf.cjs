@@ -6,6 +6,10 @@ const {c,g}=require('./stage.cjs')
 const thumb=createCanvas(448,252),out=thumb.getContext('2d')
 // Manual play/pause on the detail view. Keep search and the stills offline.
 const previews={
+ shoulderLine:n=>require('./performance.cjs').walk('lead',481,481,654,1.68,0,2,{n,wave:Math.sin(n*Math.PI/60)**2}),
+ elbowTo:n=>require('./park.cjs')((108+Math.min(n,47))/30),
+ reach:n=>require('./park.cjs')((270+n)/30),
+ framing:n=>require('./park.cjs')((255+n)/30),
  walk:n=>require('./performance.cjs').walk('lead',339,914,650,1.61,n/60,7,{n}),
  present:n=>{const p=require('./performance.cjs');p.walk('pilot',550,550,654,1.68,0,2,p.present(n,1,32))},
  greeting:n=>require('./performance.cjs').walk('pilot',590,590,654,1.68,0,2,{n,wave:Math.sin(n*Math.PI/60)**2}),

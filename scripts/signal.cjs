@@ -171,9 +171,11 @@ function face(role,n,mood,look,acting={}){
  })
  if(tense)for(let i=0;i<3;i++)at([-48,-69,50][i],[-52,-17,-40][i]+8*go(n,43+i*9,128),i===2?.7:-.6,1,()=>p('M0 -11Q-14 8 0 9Q14 8 0 -11Z','#8fdefb',K,1.4))
 }
-function jacket(r){
+function jacket(r,turn=0){
  let [c,,,tie]=roles[r],guard=r==='scout'
  p('M-20 -205Q0 -214 20 -205Q31 -170 36 -69H-36Q-32 -174 -20 -205Z',c)
+ g.save()
+ g.transform(1-.055*Math.abs(turn),0,.014*turn,1,-1.45*turn,0)
  if(!guard){
  p('M-17 -202L0 -138L17 -202Z',W)
  p('M-7 -199H7L4 -189L7 -157L0 -139L-7 -157L-4 -189Z',tie,K,1.6)
@@ -181,6 +183,7 @@ function jacket(r){
  l(0,-137,0,-70,K,1.4)
  }else b(-30,-121,60,12,D,1)
  for(let j of guard?[-10,10]:[4])for(let i=0;i<3;i++)o(j,-127+i*19,2.6,guard?Y:'#abb7cb',K,1.2)
+ g.restore()
 }
 function shoe(x,y,dir,r=0){
  at(x,y,r,1,()=>flip(dir,()=>{

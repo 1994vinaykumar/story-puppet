@@ -1,7 +1,7 @@
 {
   "name": "story-puppet",
   "private": true,
-  "version": "2.2.0",
+  "version": "2.3.0",
   "scripts": {
     "render": "node scripts/render.cjs",
     "test": "node --test scripts/*.test.cjs",

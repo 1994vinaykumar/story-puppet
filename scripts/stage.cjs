@@ -12,7 +12,7 @@ function line(x,y,X,Y,col=ink,w=3){path('M'+x+' '+y+'L'+X+' '+Y,null,col,w)}
 function box(x,y,w,h,f,r=0,l=ink,b=3){let p=new Path2D();p.roundRect(x,y,w,h,r);paint(p,f,l,b)}
 function oval(x,y,w,h,...a){let p=new Path2D();p.ellipse(x,y,w,h,0,0,pi*2);paint(p,...a)}
 function dot(x,y,r,...a){oval(x,y,r,r,...a)}
-function sky(top,bot,h=720){let z=g.createLinearGradient(0,0,0,h);z.addColorStop(0,top);z.addColorStop(1,bot);box(-40,-40,1360,800,z,0,null)}
+function sky(top,bot,h=720){let z=g.createLinearGradient(0,0,0,h);z.addColorStop(0,top);z.addColorStop(1,bot);box(-144,-84,1568,888,z,0,null)}
 function shine(x,y,s,r=0){at(x,y,r,s,()=>path('M0 -19 Q2 -2 14 0 Q2 2 0 19 Q-2 2 -14 0 Q-2 -2 0 -19',light,null))}
 function cloud(x,y,s){at(x,y,0,s,()=>path('M-155 0Q-167 -42 -110 -37Q-85 -89 -46 -63 C-22 -150 87 -119 90 -50Q157 -68 166 0Z','#ffffffcc',null))}
 function jewel(x,y,r){dot(x,y,r,gold,ink,2);dot(x,y,.65*r,red,ink,1.6);dot(x-r*.22,y-r*.25,r*.18,'white',null)}

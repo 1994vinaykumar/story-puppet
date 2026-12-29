@@ -2,7 +2,7 @@
 const {g,at,path,oval,box}=require('./stage.cjs')
 const ink='#2a2024',skin='#ffd6ab',trim='#ffc55a'
 function sleeve(x,y,ax,ay,bx,by,hx,hy,color,hand='rest'){
- const opts=typeof hand==='object'?hand:{point:hand==='point',open:hand==='palm'?1:0,grip:hand==='grip'?1:0}
+ const opts=typeof hand==='object'?hand:{point:hand==='point',open:hand==='palm'?1:0,grip:hand==='grip'||hand==='hold'?1:0}
  require('./performance.cjs').modernArm([x,y],[(ax+bx)/2,(ay+by)/2],[hx,hy],color,skin,{...opts,band:trim})
 }
 // Simpler poses share the same curved silhouette. The guide controls the bow.

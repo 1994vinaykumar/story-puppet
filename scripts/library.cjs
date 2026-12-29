@@ -83,6 +83,11 @@ for(const [id,n,tags] of [
 function tool(file,items){
  for(const [id,tags,scene,n] of items)add('Tools',file,[[id,id,tags,[],[scene,n]]])
 }
+tool('arms',[
+ ['shoulderLine','shoulder rotation roll wave sleeve turn wrist lead','fetch',243],
+ ['reach','shoulder elbow flexibility guide grip contact palm','fetch',313],
+ ['elbowTo','elbow bend forearm throw follow through grip','fetch',129]])
+tool('framing',[['framing','camera wide action lens framing busy pan margin tail','fetch',255]])
 tool('motion',[['reaction','delayed acting gaze turn','signal',272],['stride','walk planted feet','dog',178],['pressure','squeeze fingers grip','hatch',53],['lids','blink eyes','reply',154],['ramp','ease timing','journey',183],['beat','ease hold release','court',77]])
 tool('acting',[['portrait','brows mouth expression','reply',113],['performance','two actors timing','hatch',175],['expression','face smile','hatch',278]])
 tool('sleeve',[['arm','curved sleeve reach','hatch',83],['sleeve','smooth arm hand cuff','court',253],['pose','keyframes interpolation','signal',254]])
@@ -161,6 +166,10 @@ function snippet(id){
  if(e.command)return e.command
  const name=id.replace(/-([a-z])/g,(_,c)=>c.toUpperCase())
  const load="const "+name+" = require('./library.cjs').resolve('"+id+"')"
+ if(id==='shoulderLine')return load+"\nconst step = require('./balance.cjs').travel(0,0,2)\nconst line = shoulderLine({wave:1},step,0.8)\nrequire('./performance.cjs').walk('lead',530,530,655,1.72,0,2,{n:24,wave:1,chestTurn:line.turn,shoulderLift:line.lift})"
+ if(id==='reach')return load+"\nconst pose = reach([22,-176],[96,-155],{upper:46,lower:55,guide:[56,-133],flex:.6,lift:4})\nrequire('./performance.cjs').walk('lead',540,540,650,1.73,0,2,{hand:pose.end,shoulder:pose.root,elbow:pose.elbow,open:1})"
+ if(id==='elbowTo')return load+"\nconst hand=[87,-151], shoulder=[23,-175]\nconst elbow=elbowTo(shoulder,hand,46,55,1)\nrequire('./performance.cjs').walk('pilot',540,540,650,1.73,0,2,{hand,elbow,shoulder,grip:1})"
+ if(id==='framing')return load+"\nconst samples=[{camera:[640,360,1],focus:[[95,565,40],[1185,587,37]]}]\nconst lens=framing(samples,'return').cameras[0]"
  if(id==='present')return load+"\nconst walk = require('./library.cjs').resolve('walk')\nwalk('pilot', 550, 550, 654, 1.68, 0, 2, present(25, 1, 32))"
  if(e.group==='Tools')return load+'\n// '+resolve(id).toString().split('\n')[0].split('=>')[0].slice(0,116)
  if(e.args.some(x=>typeof x==='string'&&x.startsWith('$')))return "require('./library.cjs').example('"+id+"')"

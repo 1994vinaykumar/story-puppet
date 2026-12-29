@@ -3,7 +3,7 @@ name: story-puppet
 description: Create original narrated 2D explainer animations using reusable vector puppets, eye-led acting, restrained lighting, planted steps, timed prop inserts and layered sets. Use for technology explainers, character stories, mythology, animation studies, short animatics, or building an episode shot by shot with frame-level checks.
 ---
 
-# Story Puppet 2.2
+# Story Puppet 2.3
 
 Deliver a playable film, editable scenes and a short record of what was checked. Use original drawings. Keep reference media, private voices and production credentials outside the skill.
 
@@ -13,9 +13,15 @@ Follow [the library guide](references/library.md). Search with node scripts/libr
 
 Use [Pixel Post](examples/pixel-post/README.md) for a worked three-minute episode. For longer projects, separate timed shot plans from the drawings. Match shots to approved narration. Confirm technical diagrams with a worked example and preserve relevant story and cultural details. Keep all channel-specific production material separate.
 
+## Choose the frame for the action
+
+Read [Shoulders, elbows and framing](references/arms-and-framing.md) when staging movement. Leave room for hands, feet, ears, tails and the full path of each prop. Mark busy shots with their action and frame the whole movement once. Start with 10% more visible width and adjust for the actual choreography. Keep the original lens for reactions, inserts, portraits and other expressive close-ups. Recompose at the cut or use a motivated pan. Avoid automatic zooms that follow each gesture.
+
 ## Direct the whole body
 
 Use the [movement guide](references/movement.md) whenever a character enters, explains, reacts, reaches or makes contact. Mark what the character notices, which foot carries the weight and the exact frame of the action. Let the gaze lead, the chest turn, the elbow travel and the wrist settle last. Vary the range and timing for the character. Allow quiet holds. Avoid constant bobbing and identical loops on every line.
+
+Let the shoulder move on the chest. Let a free forearm follow the upper arm on a separate arc. Use a soft elbow guide for a reach and pin the elbow only for physical support or an authored joint path. When the hand touches something, match the exact point and angle of contact. Preserve the simple silhouette of a single sleeve.
 
 Use the walking rig even for a stationary presentation so the feet stay on their marks. Try `node scripts/library.cjs --code present` for a complete gesture. Keep a carried object in the grip until release. At each transfer, match the outgoing and incoming positions on the same frame. Review the opposite arm swing, lifted heel, landing, wrist, fingers and gaze in motion and on adjacent frames. Apply the same checks to custom drawings.
 

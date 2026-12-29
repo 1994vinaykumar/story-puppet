@@ -1,4 +1,6 @@
-# Directing movement in Story Puppet 2.2
+# Directing movement in Story Puppet 2.3
+
+Use the [shoulder, elbow and framing guide](arms-and-framing.md) to stage the full action and keep the close-ups expressive.
 
 Start with a decision the audience can see. In *Fetch*, the dog looks up at the ball. The thrower takes the weight back. The dog runs before the ball leaves the hand. That order makes the leap feel intentional.
 

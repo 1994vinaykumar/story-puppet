@@ -24,10 +24,40 @@ function compile(plan,layouts){
    const shot=shots.find(s=>n<s.end)
    return {...shot,n:n-shot.start,global:n}
  }
+ const {framing,shotSpec,needsRoom}=require('./framing.cjs')
+ const tracks=new Map()
+ for(const shot of shots){
+  const spec=shotSpec(shot)
+  if(!needsRoom(spec)&&!shot.camera)continue
+  const data=Array.from({length:shot.frames},(_,i)=>{
+   const q=locate(shot.start+i)
+   const evalAt=value=>typeof value==='function'?value(q):value
+   return {camera:evalAt(shot.camera),focus:evalAt(shot.focus)??[]}
+  })
+  tracks.set(shot.index,framing(data,spec).cameras)
+ }
+ function lens(n){
+  const q=locate(n)
+  return tracks.get(q.index)?.[q.n]??[640,360,1]
+ }
  function draw(t){
    const s=locate(Math.round(t*30))
-   layouts[s.layout](s)
+   if(!tracks.has(s.index)){
+    const result=layouts[s.layout](s)
+    if(s.overlay)s.overlay(s)
+    return result
+   }
+   const {at,g}=require('./stage.cjs')
+   const [x,y,z]=lens(s.global)
+   // Never leave pixels from the previous shot in newly exposed margins.
+   g.save()
+   try{
+    g.fillStyle=s.paper??'#fff6de'
+    g.fillRect(0,0,1280,720)
+    at(640,360,0,z,()=>at(-x,-y,0,1,()=>layouts[s.layout](s)))
+   }finally{g.restore()}
+   if(s.overlay)s.overlay(s)
  }
- return Object.assign(draw,{frames,shots,locate})
+ return Object.assign(draw,{frames,shots,locate,lens})
 }
 module.exports={parse,compile}

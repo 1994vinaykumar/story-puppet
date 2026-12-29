@@ -1,5 +1,12 @@
 # Release history
 
+## v2.3.0 — Shoulder turns, elbow movement and action framing
+
+- A moving shoulder and flexible elbow support the modern walking rig, classic cast and reusable sleeves. A hand can stay on a grip while the chest turns.
+- Mark a busy shot in the director for a steady, wider composition. Keep close-ups fixed and draw captions in the overlay.
+- *Fetch* keeps its seven shots and stereo cues. The [guide](references/arms-and-framing.md) gives the exact shot ranges and camera controls.
+- The catalogue now contains 164 entries and 11 motion previews.
+
 ## v2.2.0 — Whole-body movement
 
 - Classic and modern walks shift weight, bend the knees, roll the shoes and swing the free arm against the near leg. The court entrance, shared egg lift, investigator and Pixel Post presenter use the new movement.

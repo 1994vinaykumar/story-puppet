@@ -2,6 +2,8 @@
 
 For acting, try the Movement cards in the offline catalogue. Search for `present` to preview a presenter following a cue. Read [the movement guide](movement.md) before adapting a walk, handoff or jump.
 
+Try `shoulderLine` for a wave, `reach` for a moving hand target, `elbowTo` for a two-segment bend and `framing` for an action shot. Each has a motion preview and a copyable example. The [framing guide](arms-and-framing.md) shows how to use them in a new shot.
+
 Start from the story's needs. Mark each shot as an existing setup, a variation or a new drawing. Write down the characters, place, action, point of attention and any object that changes hands. Search before drawing.
 
 Open Catalogue.html offline or run the following commands from the skill folder.

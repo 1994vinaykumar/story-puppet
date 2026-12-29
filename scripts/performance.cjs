@@ -3,7 +3,8 @@ const stage=require('./stage.cjs')
 const {at,g,line,oval,box,path}=stage
 const {hinge,unit,mix,rotate,travel,sole,smooth,waveMotion}=require('./balance.cjs')
 const {arm,bend}=require('./limbs.cjs')
-const {sin,cos,atan2}=Math
+const arms=require('./arms.cjs')
+const {sin}=Math
 const ink='#201b25',white='#fffaf0'
 // Keep each drawing on the Puppet stage, including flipped and scaled shots.
 const api={
@@ -46,10 +47,10 @@ function classicLeg(j,p,skin,bare,bob){
  })
 }
 function classicArm(j,p,root,guide,end,coat,skin,effort,o){
- const [x,y]=end
- const rot=atan2(y-guide[1]+.18*(y-root[1]),x-guide[0]+.18*(x-root[0]))
+ const pose=arms.guided(root,guide,end,{upper:61,lower:72,lift:5,
+  flex:o.flex??(.29+.1*(p?.move??0))})
  const point=j>0&&o.point
- arm(api,{root,elbow:guide,end,angle:rot,coat,skin,short:true,band:stage.gold,ink:stage.ink,
+ arm(api,{...pose,coat,skin,short:true,band:stage.gold,ink:stage.ink,
   handScale:1.02-.08*effort,point:!!point,open:o.open??unit((o.wide??0)*.85),grip:effort,width:25,
   hidden:o.hands==='none'&&!point&&!effort})
 }
@@ -62,10 +63,11 @@ function modernLeg(x,y,u,v,h,color,side,angle,shoe){
  path(d,null,ink,17);path(d,null,color,13);shoe(u,v,side,angle)
 }
 function modernArm(root,elbow,end,coat,skin,opts={}){
- const [x,y]=end,[bx,by]=elbow
- const angle=opts.angle??atan2(y-by+.16*(y-root[1]),x-bx+.16*(x-root[0]))
- arm(api,{root,elbow,end,angle,skin,ink,coat,band:opts.band??white,handScale:.64,width:14,
-  grip:opts.grip??0,open:opts.open??0,point:opts.point??0,hidden:opts.hidden,hold:opts.hold,bend:opts.wrist??0})
+ const pose=opts.solved?{root,elbow,end}:arms.guided(root,elbow,end,{
+  upper:44,lower:48,flex:opts.flex??.35,lift:3,lock:opts.lock})
+ const angle=opts.angle??pose.angle??arms.tangent(root,elbow,end)
+ arm(api,{...pose,angle,skin,ink,coat,band:opts.band??white,handScale:.64,width:14,
+  grip:opts.grip??0,open:opts.open??0,point:opts.point??0,hidden:opts.hidden,hold:opts.hold,bend:opts.wrist??0,contact:opts.contact})
 }
 // One public entry for all modern jacket characters. Hand coordinates are
 // relative to the travelling root, independent of coat rotation and head lag.
@@ -80,7 +82,8 @@ function walk(role,from,to,floor,z,progress,steps=6,o={}){
  const y=floor+z*(p.drop*.67+(o.drop??0))
  const n=o.n??Math.round(steps*15*unit(progress)),wave=waveMotion(o.wave,n/30)
  const angle=p.lean+(o.lean??0)+wave.chest
- const point=(u,v)=>{const [X,Y]=rotate([u,v+83],angle);return [X,Y-83]}
+ const line=arms.shoulderLine(o,p,n/30)
+ const point=(u,v)=>{const [X,Y]=rotate([u+line.shear*(v+83),v+83+line.roll*u],angle);return [X,Y-83]}
  const world=([u,v])=>[x+dir*z*u,y+z*v]
  const support=p.feet.map(f=>({x:from+dir*z*f.x,y:floor-sole(f,8,19)*z,roll:f.roll}))
  let hand
@@ -97,35 +100,26 @@ function walk(role,from,to,floor,z,progress,steps=6,o={}){
    shoe(bx,by,1,f.roll)
   }
   function limb(back){
-   const side=back?-1:1,w=back?0:smooth(o.wave??0)
-   const swing=p.swing*side
-   const root=(!back&&o.shoulder)||point(side*(21-11*p.move)+5*swing,-175-3*side*p.turn-(back?0:.16*wave.shoulder))
-   const ex=mix(side*(36-26*p.move)-11*p.move+26*swing,102,w)+(back?0:.65*wave.elbowX)
-   const ey=mix(-139-13*swing*swing,-176,w)+(back?0:.65*wave.elbowY)
-   const bx=mix(side*39,side*12+9,p.move)+71*swing
-   const by=-92-29*swing*swing-12*swing
-   const theta=mix(atan2(by-ey,bx-ex),wave.forearm,w)
-   const r=mix(Math.hypot(bx-ex,by-ey),53,w)
-   let elbow=point(ex,ey),end=point(ex+r*cos(theta),ey+r*sin(theta)),rot=theta+angle
-   if(back&&o.far){
-    end=o.far
-    elbow=[(root[0]+end[0])*.5-12,(root[1]+end[1])*.5+13]
-    rot=undefined
-   }
-   if(!back&&o.hand){
-    end=o.hand
-    elbow=o.elbow??hinge(root,end,49,-1,.82)
-    rot=undefined
+   const swing=arms.freeArm('puppet',o,p,n/30,point,back)
+   let {root,elbow,end,angle:rot,wave:w,wrist}=swing
+   if(!back&&o.shoulder)root=o.shoulder
+   if((back&&o.far)||(!back&&o.hand)){
+    end=back?o.far:o.hand
+    const guide=back?[(root[0]+end[0])*.5-12,(root[1]+end[1])*.5+13]:o.guide
+    const joint=arms.reach(root,end,{upper:46,lower:55,guide,flex:back?.35:o.flex??.88,
+     pole:back?-1:o.pole??1,lift:3,lock:!back&&!!o.shoulder,pin:back?undefined:o.elbow})
+    root=joint.root;elbow=joint.elbow;rot=joint.angle
    }
    const hold=!back&&o.hold?()=>at(...end,o.angle??0,1,()=>o.hold(stage)):null
-   modernArm(root,elbow,end,coat,skin,{angle:rot,grip:back?0:o.grip??Number(!!hold),hold,wrist:back?0:o.wrist??wave.wrist,
+   modernArm(root,elbow,end,coat,skin,{solved:true,angle:rot,grip:back?0:o.grip??Number(!!hold),hold,contact:back?undefined:o.contact,wrist:back?wrist:o.wrist??wrist,
     open:back?0:o.open??w*wave.fingers,point:!back&&o.point,hidden:o.hands==='none'&&!hold&&!o.point})
    if(!back)hand=world(end)
   }
   limb(true)
   at(0,-83,angle,1,()=>at(0,83,0,1,()=>{
+   g.transform(1,line.roll,line.shear,1,83*line.shear,0)
    box(-9,-218,18,23,skin,6,ink,2)
-   jacket(role)
+   jacket(role,line.turn)
   }))
   limb(false)
   // The forearm passes over the jacket while the face stays in front.
